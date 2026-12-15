@@ -4,6 +4,10 @@
 
 The hardening folder contains the initial extraction, review notes, prompts, raw answers and local measurements. The first implementation run used a 192-path seal. The later files latest82 and latest84 record the 194-path check and the isolated browser replay. Evidence directly under evidence predates revision 014. The definitive archive digest and post-binding observations are external.
 
+## 014 · Release follow-up
+
+The [Windows launch](evidence/hardening/windows-014.md) and [Actions log excerpts](evidence/hardening/actions-014.txt) supersede the earlier environment status. The original reviewer notes and evaluation answers below retain their historical scope. [Verification](verification.md) distinguishes the local browser replay from GitHub's hosted result.
+
 ## 014 · Runtime and reviewer evidence
 
 - [audit.json](evidence/hardening/audit.json)

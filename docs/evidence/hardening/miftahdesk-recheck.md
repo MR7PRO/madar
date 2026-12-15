@@ -1,5 +1,7 @@
 # Independent U6 recheck | madar_miftahdesk
 
+> **Release note · 014.** This historical review predates the [native Windows launch](windows-014.md) and the [GitHub Actions run](actions-014.txt). The owner confirmed startup. Both hosted PHPUnit suites passed and the browser assertion failed. See [current results](../../verification.md).
+
 **Decision.** Both reported phone-width defects were fixed in the reviewed tree. The review used madar-miratalign on Linux, PHP 8.4.28 and Chromium 158.0.8127.0 with keyboard and pointer input. The test copy had no cached config. Browser data was temporary and PHPUnit used in-memory SQLite. No source edits.
 
 - **Chart at /.** The old last tooltip crossed 320 and 390 px by about 3 and 1 px respectively. After the fix, all 204 focus checks stayed within both viewport edges across Arabic RTL and English LTR, widths 320 and 390, height 844, ranges 7, 14 and 30 days. Tab reached the final dot in every combination. Visual inspection of both 30-day charts confirmed visible last values.

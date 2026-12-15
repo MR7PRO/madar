@@ -2,7 +2,7 @@
 
 ## Division of responsibility
 
-Ayham supplied the installation observation and decided that an operator should see two separate receipts with an explicit transition after settlement. Codex translated those constraints into examples, wrote and reviewed implementation changes, ran local commands and prepared the evidence. The suggested operator scenario was accepted during the revision. No independent Windows success, second human review or parallel agent activity is represented here.
+Ayham supplied the installation observation and decided that an operator should see two separate receipts with an explicit transition after settlement. Codex translated those constraints into examples, wrote and reviewed implementation changes, ran local commands and prepared the evidence. The suggested operator scenario was accepted during the revision. The owner later supplied the [Windows launch](evidence/hardening/windows-014.md). [Verification](verification.md) records the separate GitHub Actions run. This early workflow describes the original collaboration.
 
 ## How the first release was revisited
 

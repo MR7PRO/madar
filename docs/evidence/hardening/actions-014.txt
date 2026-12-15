@@ -1,0 +1,164 @@
+MADAR 014 | GitHub Actions | Selected log lines, all times UTC
+Private repository    MR7PRO/madar-revision-014
+Run                   https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965
+Commit                90f54a370ab7971396e2e83f9c52015b6f8d22f2
+Workflow              Madar release checks | push | main
+Overall               Failure on initial attempt and on retry
+
+These are selected lines from GitHub job logs with terminal colors removed.
+The headings and conclusions are editorial. The skipped pull request guard
+only applies to pull requests. The browser step only runs on PHP 8.4.
+PASS lines with a nonzero exit refer to expected negative controls.
+The 338 paths belong to the source archive before the two evidence files.
+The retry requested the failed job alone. The successful 8.2 result carries
+forward and is counted once. See docs/verification.md for packaging scope.
+
+Attempt 1 | PHP 8.2 | Success
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900669974
+2026-12-15T20:52:35.4592810Z Image: ubuntu-26.04
+2026-12-15T20:52:37.8934525Z 90f54a370ab7971396e2e83f9c52015b6f8d22f2
+2026-12-15T20:52:40.0991227Z ✓ PHP Installed PHP 8.2.36
+2026-12-15T20:52:40.4373288Z ✓ composer Added composer 2.11.4
+2026-12-15T20:52:47.0934358Z No security vulnerability advisories found.
+2026-12-15T20:52:49.7489305Z PASS syntax 80
+2026-12-15T20:52:49.8447290Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-15T20:52:50.4769524Z PASS unchanged exit 0 PASS
+2026-12-15T20:52:50.4789057Z PASS debt threshold exit 1 M app/
+2026-12-15T20:52:50.4789805Z PASS weaken assertion exit 1 M tests/
+2026-12-15T20:52:50.4790349Z PASS delete test exit 1 D tests/
+2026-12-15T20:52:50.4790949Z PASS rename exit 1 R100 app/
+2026-12-15T20:52:50.4809214Z PASS dependency exit 1 M composer.lock
+2026-12-15T20:52:50.4809955Z PASS migration exit 1 A database/
+2026-12-15T20:52:50.4810719Z PASS untracked exit 1 ? untracked.php
+2026-12-15T20:52:50.4811343Z PASS scope expansion exit 1 M specs/
+2026-12-15T20:52:50.4812059Z PASS self approval exit 1 M specs/
+2026-12-15T20:52:50.5656391Z PASS discovery 32 retained of 44
+2026-12-15T20:52:50.6473684Z Runtime:       PHP 8.2.36
+2026-12-15T20:52:55.0877426Z ..........................................profile SQL | one=8 eight=8
+2026-12-15T20:52:55.2249903Z OK (44 tests, 457 assertions)
+2026-12-15T20:52:55.9379937Z PASS | 2 PHP workers | settle=accepted settle=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:52:56.1539971Z PASS | 2 PHP workers | renew=stale renew=accepted | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+2026-12-15T20:52:56.3617299Z PASS | 2 PHP workers | open=duplicate open=accepted | balance=18000 version=1 receipts=0 paid=0 cycles=1 end=2027-01-14
+2026-12-15T20:52:56.5806522Z PASS | 2 PHP workers | settle=accepted renew=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:52:56.7966098Z PASS | 2 PHP workers | renew=stale freeze=accepted | balance=0 version=3 receipts=1 paid=18000 cycles=1 end=2026-12-27
+2026-12-15T20:52:57.0207193Z PASS | 2 PHP workers | freeze=already-frozen resume=accepted | balance=0 version=4 receipts=1 paid=18000 cycles=1 end=2026-12-21
+2026-12-15T20:52:57.4560450Z PASS | exit=0 | 922000 / 787500 / 134500
+2026-12-15T20:52:57.4956267Z PASS | exit=1 | balance violations=1
+2026-12-15T20:52:57.5350194Z PASS | exit=1 | period violations=1
+2026-12-15T20:52:57.5798287Z PASS | exit=1 | receipt violations=1
+2026-12-15T20:52:57.6200848Z PASS | exit=1 | prior_debt violations=1
+2026-12-15T20:52:57.6619948Z PASS | exit=1 | integer violations=1
+2026-12-15T20:52:57.7026009Z PASS | exit=1 | foreign_key violations=1
+2026-12-15T20:52:57.7391571Z PASS | exit=1 | global violations=1
+2026-12-15T20:52:57.7745042Z PASS | exit=0 | paths=11 outside=0
+2026-12-15T20:52:57.8097708Z PASS | exit=1 | outside=1
+2026-12-15T20:52:57.8465006Z PASS | exit=2 | empty evidence rejected
+2026-12-15T20:52:57.8869917Z PASS | exit=0 | failures=0
+2026-12-15T20:52:57.9239113Z PASS | exit=1 | placeholder mismatch=:fee
+2026-12-15T20:52:57.9600657Z PASS | exit=0 | outside=0
+2026-12-15T20:52:58.0006435Z catalog=178 literals=174 failures=0
+2026-12-15T20:52:58.4106077Z PASS | 338 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+
+Attempt 1 | PHP 8.4 | Quality passed, browser failed
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900670574
+2026-12-15T20:52:35.7483115Z Image: ubuntu-26.04
+2026-12-15T20:52:39.0238337Z 90f54a370ab7971396e2e83f9c52015b6f8d22f2
+2026-12-15T20:52:41.5561698Z ✓ PHP Installed PHP 8.4.28
+2026-12-15T20:52:42.0610552Z ✓ composer Added composer 2.11.4
+2026-12-15T20:52:48.5170774Z No security vulnerability advisories found.
+2026-12-15T20:52:52.1039283Z PASS syntax 80
+2026-12-15T20:52:52.1905409Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-15T20:52:52.7791488Z PASS unchanged exit 0 PASS
+2026-12-15T20:52:52.7792065Z PASS debt threshold exit 1 M app/
+2026-12-15T20:52:52.7792515Z PASS weaken assertion exit 1 M tests/
+2026-12-15T20:52:52.7792911Z PASS delete test exit 1 D tests/
+2026-12-15T20:52:52.7793288Z PASS rename exit 1 R100 app/
+2026-12-15T20:52:52.7793726Z PASS dependency exit 1 M composer.lock
+2026-12-15T20:52:52.7794151Z PASS migration exit 1 A database/
+2026-12-15T20:52:52.7794540Z PASS untracked exit 1 ? untracked.php
+2026-12-15T20:52:52.7794987Z PASS scope expansion exit 1 M specs/
+2026-12-15T20:52:52.7795390Z PASS self approval exit 1 M specs/
+2026-12-15T20:52:52.8734831Z PASS discovery 32 retained of 44
+2026-12-15T20:52:52.9494960Z Runtime:       PHP 8.4.28
+2026-12-15T20:52:56.7476637Z ..........................................profile SQL | one=8 eight=8
+2026-12-15T20:52:56.8524312Z OK (44 tests, 457 assertions)
+2026-12-15T20:52:57.5192567Z PASS | 2 PHP workers | settle=accepted settle=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:52:57.7323339Z PASS | 2 PHP workers | renew=stale renew=accepted | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+2026-12-15T20:52:57.9439286Z PASS | 2 PHP workers | open=duplicate open=accepted | balance=18000 version=1 receipts=0 paid=0 cycles=1 end=2027-01-14
+2026-12-15T20:52:58.1531554Z PASS | 2 PHP workers | settle=accepted renew=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:52:58.3601728Z PASS | 2 PHP workers | renew=accepted freeze=stale | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+2026-12-15T20:52:58.5690658Z PASS | 2 PHP workers | freeze=stale resume=accepted | balance=0 version=4 receipts=1 paid=18000 cycles=1 end=2026-12-21
+2026-12-15T20:52:59.0277820Z PASS | exit=0 | 922000 / 787500 / 134500
+2026-12-15T20:52:59.0849914Z PASS | exit=1 | balance violations=1
+2026-12-15T20:52:59.1343085Z PASS | exit=1 | period violations=1
+2026-12-15T20:52:59.1824529Z PASS | exit=1 | receipt violations=1
+2026-12-15T20:52:59.2349036Z PASS | exit=1 | prior_debt violations=1
+2026-12-15T20:52:59.3065816Z PASS | exit=1 | integer violations=1
+2026-12-15T20:52:59.3544298Z PASS | exit=1 | foreign_key violations=1
+2026-12-15T20:52:59.4008981Z PASS | exit=1 | global violations=1
+2026-12-15T20:52:59.4696550Z PASS | exit=0 | paths=11 outside=0
+2026-12-15T20:52:59.5198352Z PASS | exit=1 | outside=1
+2026-12-15T20:52:59.5666491Z PASS | exit=2 | empty evidence rejected
+2026-12-15T20:52:59.6131716Z PASS | exit=0 | failures=0
+2026-12-15T20:52:59.6589586Z PASS | exit=1 | placeholder mismatch=:fee
+2026-12-15T20:52:59.7035227Z PASS | exit=0 | outside=0
+2026-12-15T20:52:59.7530691Z catalog=178 literals=174 failures=0
+2026-12-15T20:53:00.0930285Z PASS | 338 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+2026-12-15T20:53:02.5421513Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-15T20:53:30.3021722Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+2026-12-15T20:53:43.2713633Z   File "/home/runner/work/madar-revision-014/madar-revision-014/scripts/browser_smoke.py", line 43, in exercise
+2026-12-15T20:53:43.2714381Z     assert page.locator(".dot").last.evaluate("""el=>{
+2026-12-15T20:53:43.2719268Z AssertionError
+2026-12-15T20:53:43.3103453Z ##[error]Process completed with exit code 1.
+
+Attempt 2 | PHP 8.4 | Quality passed, browser failed again
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152902693068
+2026-12-15T20:55:26.9994557Z Image: ubuntu-26.04
+2026-12-15T20:55:29.6146575Z 90f54a370ab7971396e2e83f9c52015b6f8d22f2
+2026-12-15T20:55:31.8017797Z ✓ PHP Installed PHP 8.4.28
+2026-12-15T20:55:32.3918123Z ✓ composer Added composer 2.11.4
+2026-12-15T20:55:38.2867061Z No security vulnerability advisories found.
+2026-12-15T20:55:40.7486087Z PASS syntax 80
+2026-12-15T20:55:40.8263835Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-15T20:55:42.0775470Z PASS unchanged exit 0 PASS
+2026-12-15T20:55:42.0776518Z PASS debt threshold exit 1 M app/
+2026-12-15T20:55:42.0777583Z PASS weaken assertion exit 1 M tests/
+2026-12-15T20:55:42.0778703Z PASS delete test exit 1 D tests/
+2026-12-15T20:55:42.0779509Z PASS rename exit 1 R100 app/
+2026-12-15T20:55:42.0780378Z PASS dependency exit 1 M composer.lock
+2026-12-15T20:55:42.0781346Z PASS migration exit 1 A database/
+2026-12-15T20:55:42.0782131Z PASS untracked exit 1 ? untracked.php
+2026-12-15T20:55:42.0782751Z PASS scope expansion exit 1 M specs/
+2026-12-15T20:55:42.0783237Z PASS self approval exit 1 M specs/
+2026-12-15T20:55:42.1546991Z PASS discovery 32 retained of 44
+2026-12-15T20:55:42.2142403Z Runtime:       PHP 8.4.28
+2026-12-15T20:55:45.7605942Z ..........................................profile SQL | one=8 eight=8
+2026-12-15T20:55:45.8538768Z OK (44 tests, 457 assertions)
+2026-12-15T20:55:46.4358101Z PASS | 2 PHP workers | settle=accepted settle=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:55:46.6092298Z PASS | 2 PHP workers | renew=accepted renew=stale | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+2026-12-15T20:55:46.7826570Z PASS | 2 PHP workers | open=accepted open=duplicate | balance=18000 version=1 receipts=0 paid=0 cycles=1 end=2027-01-14
+2026-12-15T20:55:46.9622154Z PASS | 2 PHP workers | settle=accepted renew=debt | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+2026-12-15T20:55:47.1439259Z PASS | 2 PHP workers | renew=stale freeze=accepted | balance=0 version=3 receipts=1 paid=18000 cycles=1 end=2026-12-27
+2026-12-15T20:55:47.3500062Z PASS | 2 PHP workers | freeze=already-frozen resume=accepted | balance=0 version=4 receipts=1 paid=18000 cycles=1 end=2026-12-21
+2026-12-15T20:55:47.7301264Z PASS | exit=0 | 922000 / 787500 / 134500
+2026-12-15T20:55:47.7684171Z PASS | exit=1 | balance violations=1
+2026-12-15T20:55:47.8037934Z PASS | exit=1 | period violations=1
+2026-12-15T20:55:47.8383109Z PASS | exit=1 | receipt violations=1
+2026-12-15T20:55:47.8756025Z PASS | exit=1 | prior_debt violations=1
+2026-12-15T20:55:47.9121843Z PASS | exit=1 | integer violations=1
+2026-12-15T20:55:47.9477116Z PASS | exit=1 | foreign_key violations=1
+2026-12-15T20:55:47.9788563Z PASS | exit=1 | global violations=1
+2026-12-15T20:55:48.0084671Z PASS | exit=0 | paths=11 outside=0
+2026-12-15T20:55:48.0384210Z PASS | exit=1 | outside=1
+2026-12-15T20:55:48.0694024Z PASS | exit=2 | empty evidence rejected
+2026-12-15T20:55:48.1014853Z PASS | exit=0 | failures=0
+2026-12-15T20:55:48.1324481Z PASS | exit=1 | placeholder mismatch=:fee
+2026-12-15T20:55:48.1642127Z PASS | exit=0 | outside=0
+2026-12-15T20:55:48.2016076Z catalog=178 literals=174 failures=0
+2026-12-15T20:55:48.5115053Z PASS | 338 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+2026-12-15T20:55:52.5962252Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-15T20:58:33.9391997Z Chrome Headless Shell 160.0.8195.19 (playwright chromium-headless-shell v1259) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1259
+2026-12-15T20:58:46.5202432Z   File "/home/runner/work/madar-revision-014/madar-revision-014/scripts/browser_smoke.py", line 43, in exercise
+2026-12-15T20:58:46.5203483Z     assert page.locator(".dot").last.evaluate("""el=>{
+2026-12-15T20:58:46.5211692Z AssertionError
+2026-12-15T20:58:46.5641539Z ##[error]Process completed with exit code 1.

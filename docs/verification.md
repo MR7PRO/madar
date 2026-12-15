@@ -8,8 +8,32 @@
 |---|---|
 |[Linux 8.2.32](evidence/hardening/install82.txt) and [8.4.28](evidence/hardening/install84.txt)|44 PHPUnit tests with 457 assertions per run. The original 32 methods remain. The 96 calendar combinations are still one test. The profile used 8 statements with either 1 or 8 receipts.|
 |Integration and negative checks|Six pairs use 12 PHP workers. Fourteen challenge signals include both success and intentional rejection. Nine unauthorized changes and one clean Git control were checked.|
-|[Browser](evidence/hardening/browser.txt) and [independent review](evidence/hardening/miftahdesk-recheck.md)|Chromium keyboard, print media, bilingual corrections, 204 tooltip positions and one accepted renewal after double activation. The catalog has 178 entries and 174 scanned literals.|
-|Delivery|The internal logs describe the tested implementation before binding the new journal and records. Release-Verification.md outside the ZIP identifies the exact final extraction. Hosted Actions, native Windows, physical print and assistive technology remain unverified.|
+|[Local browser](evidence/hardening/browser.txt) and [independent review](evidence/hardening/miftahdesk-recheck.md)|Chromium keyboard, print media, bilingual corrections, 204 tooltip positions and one accepted renewal after double activation. The catalog has 178 entries and 174 scanned literals.|
+|Native [Windows launch](evidence/hardening/windows-014.md)|The owner reached the application with XAMPP PHP 8.2.12 and Composer 2.10.3. The executable was `C:\xampp\php\php.exe` and the loaded configuration was `C:\xampp\php\php.ini`. Write checks passed. Setup found no migrations due, seeded the database and started `http://127.0.0.1:8000`.|
+|[GitHub Actions](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965)|**Failed at the browser step.** Both Ubuntu jobs passed PHPUnit and package validation. The [Actions log excerpts](evidence/hardening/actions-014.txt) include the hosted failure and the retry.|
+|Final submission|**120221684.zip** passed CRC, archive policy and both clean Linux extractions. It contains **265 files** and **75 directory entries**. The one report is [report.pdf](../report.pdf) with 45 pages.|
+
+### Reading the hosted result
+
+GitHub checked out `90f54a370ab7971396e2e83f9c52015b6f8d22f2` in the private repository `MR7PRO/madar-revision-014` on 15 December 2026. The Git tree `1b43288567df38adc27ab8ad1a5ccb5a8b557c36` matches the received Revision 014 files before the documentation update. The following observations come from **Madar release checks** on a push to main.
+
+|Hosted job on Ubuntu 26.04|Completed checks|Conclusion|
+|---|---|---|
+|[PHP 8.2.36](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900669974) · Composer 2.11.4|44 tests, 457 assertions, six two-worker cases, 14 challenge checks, catalog and candidate ZIP passed.|Success. The workflow assigns browser testing to 8.4 only.|
+|[PHP 8.4.28](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900670574) · Composer 2.11.4|The same quality checks passed, including 44 tests and 457 assertions.|Failure. Playwright 1.66.0 with Chrome Headless Shell 160.0.8195.19 stopped at [browser_smoke.py](../scripts/browser_smoke.py) line 43.|
+|[8.4 retry](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152902693068)|The failed job repeated all quality checks successfully, including 44 tests and 457 assertions.|Failure at the same tooltip assertion on line 43. GitHub retained the successful 8.2 result.|
+
+The browser test focused the last chart point at 320 × 844. It checked both the tooltip content and its horizontal bounds. GitHub reported an assertion failure with exit 1. The log does not identify which condition failed. Later browser steps cannot be credited to that attempt. Local Chromium 158.0.8127.0 completed the same script. The difference in environments alone cannot establish a cause. The two jobs exercised the same 44 tests, so the count is per runtime.
+
+### What the submitted copy contains
+
+The earlier 338-path ZIP in the hosted logs predates the two evidence files. The submitted ZIP has **340 unique entries**. Every file passed decompression and CRC verification, the archive checker accepted six skills, four roles and one PDF, and Markdown links resolved. Two clean extractions under a path containing Arabic text and spaces passed the full PHPUnit suite, the concurrency checks, the challenge controls and a repeat setup on Linux PHP 8.2.32 and 8.4.28 using cached packages. The 8.4 local browser replay passed.
+
+The release changes written records and the report. The seal updates only the checksum for [plans/tasks.md](../plans/tasks.md). The other 193 entries and the verifier remain unchanged. The external `Release-Verification.md` identifies the packaged bytes and records the post-packaging checks. Its digest stays outside the archive.
+
+### Limits
+
+The Windows captures show a running application and part of a `--no-dev` check. Windows edition, a cold installation, byte identity with the submitted ZIP and full automated execution on that device are undocumented. The push skipped the pull-request-only base comparison. Branch protection, physical printing, screen readers and load capacity were outside this review.
 
 Use [assurance](assurance.md) for trust assumptions and [the matrix](traceability.md) for task references. The logs below preserve observations at their original stages. No line or branch coverage percentage was measured.
 
@@ -71,8 +95,8 @@ With PHP zip enabled run `php scripts/check-archive.php ../120221684.zip`, subst
 
 ## Preserve the evidence boundary
 
-The source candidate was extracted twice using locally cached packages. [Revision 013 runtime](evidence/runtime.txt) records these runs. [Earlier release](evidence/release.txt) is retained only as a historical comparison. The current 32 tests include five DisplayTest cases. The separate [browser evidence](evidence/browser.txt) includes an Arabic payment sequence, English night mode, keyboard search and six English views at each of four widths. The browser script can emit screenshots to CAPTURE_DIR. Keep them outside the submission tree.
+The source candidate was extracted twice using locally cached packages. [Revision 013 runtime](evidence/runtime.txt) records these runs. [Earlier release](evidence/release.txt) is retained only as a historical comparison. Those 32 baseline tests include five DisplayTest cases. The separate [browser evidence](evidence/browser.txt) includes an Arabic payment sequence, English night mode, keyboard search and six English views at each of four widths. The browser script can emit screenshots to CAPTURE_DIR. Keep them outside the submission tree.
 
-The [task ledger](../plans/tasks.md) includes two environment-specific follow-ups. A passing source test cannot tell us whether a particular paper tray or Windows policy works.
+The [task ledger](../plans/tasks.md) closes T75 for native launch. T76 still requires a physical printer. T83 and T87 record the separate hosted browser failure.
 
 [Complete evidence index](evidence-index.md) · [Second PHP 8.2 gates](evidence/hardening/latest82.txt) · [Second PHP 8.4 extraction](evidence/hardening/latest84.txt)

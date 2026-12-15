@@ -122,7 +122,7 @@ This is a reconstruction of work items from the feature decisions, source histor
 |[x] T54|I4|Run preparation twice in the same extraction.|The environment stays intact and the seed remains repeatable.|
 |[x] T55|I5|Record the owner's subsequent CMD launch.|Ayham reported that the preceding package opened. This is revision-specific feedback.|
 
-**Open boundary.** The owner's observation does not establish that a later ZIP ran on the same Windows device.
+**Follow-up.** T55 records the earlier package. T75 records Revision 014 on the owner’s Windows device.
 
 ## 08 · Rebuild the daily desk
 
@@ -156,12 +156,12 @@ This is a reconstruction of work items from the feature decisions, source histor
 |[x] T70|Review|Supply three evaluation prompts per procedure.|Six procedures have 18 evaluation inputs. These are review fixtures, counted separately from PHPUnit.|
 |[x] T71|Scope|Compare the 013 implementation delta with its declared paths.|42 implementation paths are in scope. Service review finds only translation of rejection text.|
 |[x] T72|Handoff|Remove the numeric PDF name and change the archive validator.|The ZIP keeps the student number. Its one PDF is named report.pdf.|
-|[x] T73|I5|Compare two clean local PHP environments.|Both run the same 32 tests. The race and independent controls are separate checks.|
+|[x] T73|I5|Compare two clean local PHP environments.|Both ran the same 32 baseline tests before the 014 additions. The race and independent controls are separate checks.|
 |[x] T74|Evidence|Cross-check the Markdown links, role names, skill metadata and report.|The artifact inspection checks that a reviewer can reach the referenced files.|
-|[ ] T75|Device follow-up|Repeat this exact revision on the owner's own Windows installation.|Open. Record PHP minor and first visible page if repeated. Do not infer this from the earlier owner report.|
+|[x] T75|I5|Confirm the owner can start Revision 014 on native Windows.|[Console evidence](../docs/evidence/hardening/windows-014.md) shows XAMPP PHP 8.2.12 and Artisan on port 8000. The owner reached the login and overview. No Windows PHPUnit result was supplied.|
 |[ ] T76|Hardware follow-up|Print an example on a physical desk printer.|Open. Inspect margins and paper size. The browser run emulates print only.|
 
-The two open observations describe environment coverage. For an independent walkthrough, start with [one member across four documents](../docs/journey.md).
+T75 covers native use. T76 remains open for physical printing. For an independent walkthrough, start with [one member across four documents](../docs/journey.md).
 
 ## 014 · From independent observations to a tested handoff
 
@@ -175,13 +175,13 @@ The two open observations describe environment coverage. For an independent walk
 |[x] T80|R17|Inject date changes mid-query and inspect two pauses across three cycles|Calendar joins, frozen directory, header and dashboard remain consistent|
 |[x] T81|R18|Synchronize six pairs and reconcile each winner independently|Global and per-account state match the expected branch|
 |[x] T82|R19|Run actual token checks and verify the shared staff boundary|419, seventh-attempt 429, later authentication and empty production seed|
-|[x] T83|R19|Revisit mobile tips, phone errors and repeated confirmation|204 independent tooltip checks and three intended payment POSTs|
+|[~] T83|R19|Revisit mobile tips, phone errors and repeated confirmation|Local review covered 204 tooltip positions and three intended POSTs. The hosted 320 px assertion failed. See [finding 17](../docs/closeout.md).|
 |[x] T84|R20|Compare Git changes, baseline test bytes and a trusted content seal|Clean control passes and nine mutations fail|
 |[x] T85|R21|Collect four independent reviews, route findings and request a recheck|Each report has a linked response in the review lab|
 |[x] T86|R21|Assess 18 original prompts and six exclusions three times|Compare 72 recorded answers and document the limits|
-|[~] T87|R22|Implement fail-fast local checks and a hosted workflow|Local gates pass. Hosted run remains open|
-|[~] T88|R22|Use two fresh extractions with Arabic path characters and dependency failures|Both PHP minors pass. Windows still needs T75|
+|[~] T87|R22|Run the local checks and inspect the hosted workflow|[GitHub Actions](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965) ran on PHP 8.2 and 8.4. Both passed 44 tests and 457 assertions. The separate browser step failed. [Log excerpts](../docs/evidence/hardening/actions-014.txt).|
+|[x] T88|R22|Exercise two fresh Linux extractions in Arabic paths and check dependency failures|Both PHP minors passed. T75 provides separate native Windows startup evidence.|
 |[x] T89|R22|Bind requirements to their implementation and update the journal|Verify the references, bookmarks and the PDF embedded in the ZIP|
-|[x] T90|R22|Inspect the release archive and run the extracted tree|External verification record carries the digest and final observations|
+|[x] T90|R22|Inspect the submitted ZIP and run both extracted copies|[Verification](../docs/verification.md) records 265 files, 75 directory entries, passing CRC and clean Linux runs. The external Release-Verification.md holds the archive digest.|
 
-Partial rows retain their platform limitation. Reopen T79 if another endpoint can renew without the service, T81 if the storage engine changes and T84 if the trusted comparison source changes. The external release record closes T90 after archive creation.
+T83 and T87 remain partial because the hosted browser check failed. T76 requires a physical printer. Reopen T79 if another endpoint can renew without the service, T81 if the storage engine changes and T84 if the trusted comparison source changes.

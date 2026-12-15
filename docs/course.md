@@ -56,6 +56,6 @@ The examples below use the supplied Professional Vibe Coding v1.0 numbering. The
 |016 · Architecture|Route, request, injected service and Eloquent transaction have different responsibilities.|[Design review](assurance.md) covers the Laravel implementation.|
 |017 · Debugging|Force midnight during a query instead of guessing about a timing bug.|[Regression](../tests/Feature/BoundaryTest.php) and [failures](evidence/hardening/red.txt).|
 |018 · SPEC|Link every story to acceptance, implementation and evidence.|[Traceability](traceability.md) extends the nine stages above.|
-|019 · Roadmap|Draw a boundary around the next workshop and evidence still needed.|[Closeout](closeout.md) keeps hosted and physical checks open.|
+|019 · Roadmap|Draw a boundary around the next workshop and evidence still needed.|[Closeout](closeout.md) records the hosted result and the limits of simulated printing.|
 
 The lecture map explains the development process. [External verification references](assurance.md) informed concrete security and SQLite decisions. The [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) informed the paired procedure trials. The numerical results come from MADAR runs.

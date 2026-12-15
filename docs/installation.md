@@ -2,7 +2,9 @@
 
 ## Known runtime
 
-The application targets PHP 8.2 or later under the checked-in Laravel 12 lock. Verification used CLI PHP 8.2.32 and 8.4.28 on Linux. The Windows helper is a short launcher for the same script. The original Windows installation stopped during a file write. The owner later confirmed opening the preceding package through CMD. This revision was independently checked on Linux.
+MADAR uses the checked-in Laravel 12 lock and requires PHP 8.2 or later. A native [Windows launch](evidence/hardening/windows-014.md) succeeded on XAMPP PHP 8.2.12 with Composer 2.10.3. The console identified `C:\xampp\php\php.exe` and `C:\xampp\php\php.ini`. The preflight passed, the current schema required no migrations, seeding ran and Artisan served `http://127.0.0.1:8000`. The owner reached the desk in the browser.
+
+The captured platform check used `--no-dev`. The images do not establish a clean download or a Windows PHPUnit run. To check the full suite on another device, use `php start.php --test` and retain its console output and exit code. See [verification](verification.md) for the Linux results and the separate hosted browser check.
 
 Use a recent Composer 2. Enable ctype, DOM, fileinfo, filter, hash, mbstring, OpenSSL, PCRE, PDO, pdo_sqlite, session, tokenizer, XML and cURL. Full testing also uses XMLWriter and libxml. ZipArchive is recommended and is required for the archive audit. Composer can also use an available extraction utility. The desk does not connect to a separate database server.
 

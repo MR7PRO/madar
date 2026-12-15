@@ -20,7 +20,7 @@
 
 ## Scope of confidence
 
-The passing results cover the local academic use case on a Linux executor with two PHP minors, a cached Composer installation and Chromium. The first failed Windows attempt is real. The controlled reproduction is a different operating system. Ayham reported that the preceding version opened through CMD. The exact command and PHP version on that device were not recorded. A Windows run of this bilingual revision is still unconfirmed. Browser print emulation does not test a physical printer. A two-writer race is not a load test.
+The original Windows installation failed during a temporary write. The owner later demonstrated a successful Revision 014 [Windows launch](evidence/hardening/windows-014.md). The screenshots show the server running with PHP 8.2.12. They provide no Windows test count. Local Linux checks used two PHP minors, cached packages and Chromium. [Verification](verification.md) compares the local replay with the hosted browser failure. Print emulation does not establish paper output. A two-writer race does not measure production load.
 
 Before real deployment the demo account would have to be replaced, staff authorization and audit policies defined, and backup, dispute, reversal and external payment flows designed. None is claimed as delivered.
 
