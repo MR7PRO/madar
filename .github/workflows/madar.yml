@@ -1,4 +1,4 @@
-name: Madar release checks
+name: MADAR 014 isolated tooltip measurement
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 20dd4f8268ee5363ed2e868e4d389f2030067c6d
           fetch-depth: 0
           persist-credentials: false
       - name: Check against the target branch before invoking candidate code
@@ -33,6 +34,41 @@ jobs:
       - name: Exercise a real browser
         if: matrix.php == '8.4'
         run: |
-          python3 -m pip install playwright
+          python3 -m pip install playwright==1.66.0
           python3 -m playwright install --with-deps chromium
-          python3 scripts/browser_smoke.py
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,'scripts')
+          import browser_smoke as smoke
+          from playwright.sync_api import Locator
+          original=smoke.exercise
+          evaluate=Locator.evaluate
+          def probe(self,expr,*args,**kwargs):
+              if 'parseFloat(tip.right)' in expr:
+                  expr="""el=>{
+                    const t=getComputedStyle(el,'::after'),r=el.getBoundingClientRect(), b=getComputedStyle(el)
+                    console.log('MEASURE '+JSON.stringify({active:document.activeElement===el, width:innerWidth,anchor:[r.left,r.right],border:b.borderRightWidth,content:t.content,left:t.left,right:t.right,w:t.width,transform:t.transform,pad:[t.paddingLeft,t.paddingRight],box:t.boxSizing,fonts:document.fonts.status,dir:document.documentElement.dir}));
+                    return ("""+expr+""")(el)
+                  }"""
+              return evaluate(self,expr,*args,**kwargs)
+          def walk(page,url,output):
+              print("BROWSER",page.context.browser.version,flush=True)
+              page.on("console",lambda m: print(m.text,flush=True) if m.text.startswith("MEASURE ") else None)
+              try:
+                  original(page,url,output)
+              except AssertionError:
+                  c=page.context.new_cdp_session(page)
+                  c.send('DOM.enable')
+                  root=c.send('DOM.getDocument')['root']['nodeId']
+                  node=c.send('DOM.querySelectorAll',{'nodeId':root,'selector':'.chart .dot'})['nodeIds'][-1]
+                  after=c.send('DOM.describeNode',{'nodeId':node})['node'].get('pseudoElements',[])
+                  for it in after:
+                      print('BOXMODEL',it['pseudoType'],c.send('DOM.getBoxModel',{'backendNodeId':it['backendNodeId']})['model']['border'],flush=True)
+                  for _ in range(2):
+                      print('SAMPLE',page.locator('.dot').last.evaluate("""el=>{let t=getComputedStyle(el,'::after');return [t.content,t.width,t.right,el.getBoundingClientRect().right,document.fonts.status]}"""),flush=True)
+                      page.evaluate("document.fonts.ready")
+                  raise
+          Locator.evaluate=probe
+          smoke.exercise=walk
+          smoke.main()
+          PY
