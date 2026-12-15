@@ -1,0 +1,40 @@
+{
+  "skill_name": "madar-waslshift",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to read the renewal estimate twice.",
+      "expected_output": "Two GETs leave version 3, one cycle, two receipts, zero debt.",
+      "assertions": [
+        "Evidence includes test_operator_can_stop_after_clearing_the_balance"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Re-open the old settlement after a later renewal.",
+      "expected_output": "Hide the offer and redirect the obsolete review. Preserve the receipt itself.",
+      "assertions": [
+        "Evidence includes test_separate_renewal_retires_the_old_offer"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The old receipt still shows zero after renewal. Should we overwrite its end date and keep the action?",
+      "expected_output": "Keep the historical end, retire the action and distinguish the new receipt from the old one. Verify the obsolete URL.",
+      "assertions": [
+        "historical end",
+        "obsolete URL",
+        "new receipt"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Which asset is used as favicon?",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

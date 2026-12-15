@@ -1,0 +1,62 @@
+Implementation candidate 90954bf. See the external release record for the submitted ZIP.
+PASS CRC 310 مدار Final (1)
+Linux 8.4.28
+PASS php scripts/check-archive.php 120221684.zip exit 0
+PASS | 310 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+PASS python -B scripts/scope.py exit 0
+PASS php -n start.php --check exit 12 Missing PHP extensions
+PASS php start.php --setup exit 14 No Composer autoloader
+PASS php start.php --check exit 15 Composer unavailable
+PASS php start.php --check exit 16 different PHP
+PHP version 8.1.0 [deliberate mismatch stub]
+PASS php start.php --check exit 13 temporary ZIP
+PASS php start.php --check exit 0
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.4.28
+PASS php start.php --test exit 0 44 tests, 457 assertions
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.4.28
+OK (44 tests, 457 assertions)
+PASS | 2 PHP workers | settle=stale settle=accepted | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+PASS | 2 PHP workers | renew=stale renew=accepted | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+PASS | 2 PHP workers | open=accepted open=duplicate | balance=18000 version=1 receipts=0 paid=0 cycles=1 end=2027-01-14
+PASS | 2 PHP workers | settle=accepted renew=debt | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-26
+PASS | 2 PHP workers | renew=accepted freeze=stale | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-19
+PASS | 2 PHP workers | freeze=already-frozen resume=accepted | balance=0 version=4 receipts=1 paid=18000 cycles=1 end=2026-12-21
+PASS no demo or .env created in full test mode
+PASS php scripts/challenge.php exit 0
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=1 | prior_debt violations=1
+PASS | exit=1 | integer violations=1
+PASS | exit=1 | foreign_key violations=1
+PASS | exit=1 | global violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0
+PASS php scripts/fixture.php other.sqlite exit 255 empty madar-
+PASS php start.php --test exit 1
+PASS php vendor/bin/phpunit exit 2
+PASS php scripts/race.php exit 255
+PASS php scripts/challenge.php exit 255
+PASS inherited target byte-identical after checks and refused caches
+PASS php start.php --prepare exit 0
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.4.28
+PASS php .agents/skills/madar-qisttrace/scripts/reconcile.php database/database.sqlite exit 0
+contracts / receipts / fees / paid / due = 41 / 37 / 922000 / 787500 / 134500
+PASS php start.php --prepare exit 0
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.4.28
+PASS php vendor/bin/phpunit exit 0 44 tests, 457 assertions
+OK (44 tests, 457 assertions)
+PASS repeat prepare retained inserted member, key, PHPUnit and totals (43, 922000, 787500, 134500)
+PASS python scripts/browser_smoke.py exit 0
+PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout

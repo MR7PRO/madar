@@ -1,0 +1,14 @@
+diff --git a/resources/views/members/show.blade.php b/resources/views/members/show.blade.php
+index 998fe3a..a0751be 100644
+--- a/resources/views/members/show.blade.php
++++ b/resources/views/members/show.blade.php
+@@ -91 +91 @@
+-            </div>@include('payments.table')<x-pager :items="$payments" />
++            </div>@include('payments.table', ['historyOwner' => $member])<x-pager :items="$payments" />
+diff --git a/resources/views/payments/table.blade.php b/resources/views/payments/table.blade.php
+index 7d5d086..82656da 100644
+--- a/resources/views/payments/table.blade.php
++++ b/resources/views/payments/table.blade.php
+@@ -16 +16 @@
+-                    <td><x-person :member="$payment->cycle->subscription->member" /></td>
++                    <td><x-person :member="$historyOwner ?? $payment->cycle->subscription->member" /></td>

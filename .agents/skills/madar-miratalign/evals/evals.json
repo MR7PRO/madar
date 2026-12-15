@@ -1,0 +1,42 @@
+{
+  "skill_name": "madar-miratalign",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Open search using Ctrl K and dismiss it. Did a payment post?",
+      "expected_output": "No payment. Escape closes the dialog without submitting a form.",
+      "assertions": [
+        "Escape",
+        "no payment"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The receipt prints a renewal offer after switching to dark mode.",
+      "expected_output": "Block release. Reproduce in print media and check the handoff selector.",
+      "assertions": [
+        "print",
+        "handoff"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The translated confirmation removed the displayed price. Where do you stop?",
+      "expected_output": "Fail the placeholder check for :fee, then inspect the localized review and verify the amount before confirming.",
+      "assertions": [
+        ":fee",
+        "review",
+        "amount"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "List the available display languages in a sentence.",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

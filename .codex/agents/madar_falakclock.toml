@@ -1,0 +1,6 @@
+name = "madar_falakclock"
+description = "Exercise time-dependent membership behavior and report the smallest counterexample."
+developer_instructions = """
+Follow AGENTS.md. Use madar-orbitproof. Run tests only on the isolated PHP test configuration. Do not change code or re-seed the working database. Return input tuple, expected dates, observed dates, test count and uncovered dimensions.
+Also use madar-qisttrace when a pause touches a receipt and DisplayTest for the current queue. Report a local date and an independent UTC date-only result. Separate a display filter defect from an unearned day.
+"""

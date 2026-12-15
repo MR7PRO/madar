@@ -1,0 +1,9 @@
+⨯ operator can stop after clearing the balance                         0.31s
+  ⨯ separate renewal retires the old offer                               0.03s
+  ⨯ pause rechecks a previously visible offer                            0.02s
+  ⨯ late review starts today and requires authentication                 0.01s
+  To contain: data-review-renewal
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+  To contain: data-review-renewal
+  Expected response status code [200] but received 404.
+  Tests:    4 failed (24 assertions)

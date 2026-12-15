@@ -1,0 +1,27 @@
+Directory midnight regression on 3fe0d0d, selected lines
+<td><span class="chip active">نشط</span>\n
+' [UTF-8](length: 9580) contains "chip frozen" [ASCII](length: 11).
+Tests: 1, Assertions: 2, Failures: 1.
+Omitted field after earlier review on b1a3cdc
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.284, Memory: 44.50 MB
+
+There was 1 failure:
+
+1) Tests\Feature\BoundaryTest::test_late_quote_crossing_midnight_requires_fresh_review
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+tests/Feature/BoundaryTest.php:76
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.

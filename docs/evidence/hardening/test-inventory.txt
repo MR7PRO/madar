@@ -1,0 +1,47 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Available tests:
+ - Tests\Unit\MoneyTest::test_integer_minor_units_round_trip
+ - Tests\Unit\MoneyTest::test_excess_precision_is_not_rounded
+ - Tests\Feature\AccessTest::test_login_throttle_blocks_attempt_seven_and_releases_after_window
+ - Tests\Feature\AccessTest::test_display_escapes_names_and_excludes_unvalidated_fields
+ - Tests\Feature\AccessTest::test_production_does_not_seed_the_demo_account
+ - Tests\Feature\AccessTest::test_form_tokens_while_csrf_is_actually_enabled
+ - Tests\Feature\BillingTest::test_debt_blocks_renewal_until_a_separate_full_payment
+ - Tests\Feature\BillingTest::test_receipt_failure_rolls_back_cycle_and_version
+ - Tests\Feature\BillingTest::test_invalid_and_excess_amounts_leave_no_trace
+ - Tests\Feature\BillingTest::test_fee_and_actor_cannot_be_overridden
+ - Tests\Feature\BillingTest::test_replay_cannot_charge_twice
+ - Tests\Feature\BillingTest::test_frozen_debt_can_be_paid_but_renewal_and_double_freeze_fail
+ - Tests\Feature\BillingTest::test_auto_resume_at_midnight_and_no_extra_extension
+ - Tests\Feature\BillingTest::test_prepaid_boundaries_survive_early_resume
+ - Tests\Feature\BillingTest::test_invalid_freeze_or_resume_does_not_change_active_contract
+ - Tests\Feature\BillingTest::test_expired_contract_restarts_from_payment_day
+ - Tests\Feature\BillingTest::test_last_day_never_disappears_when_resumed_immediately
+ - Tests\Feature\BillingTest::test_a_receipt_keeps_the_name_at_collection_time
+ - Tests\Feature\BoundaryTest::test_a_vetoed_receipt_cannot_commit_an_unpaid_cycle
+ - Tests\Feature\BoundaryTest::test_daily_boundary_during_freeze_preserves_cycle_join
+ - Tests\Feature\BoundaryTest::test_late_quote_crossing_midnight_requires_fresh_review
+ - Tests\Feature\BoundaryTest::test_two_pauses_across_three_cycles_and_expiry
+ - Tests\Feature\BoundaryTest::test_open_straddling_midnight_keeps_thirty_days
+ - Tests\Feature\BoundaryTest::test_resume_uses_the_same_day_for_credit_and_history
+ - Tests\Feature\BoundaryTest::test_dashboard_uses_one_day_for_preview_and_totals
+ - Tests\Feature\BoundaryTest::test_directory_does_not_label_a_frozen_result_active_mid_request
+ - Tests\Feature\CalendarTest::test_a_freeze_never_mints_or_loses_prepaid_days
+ - Tests\Feature\DeskTest::test_guest_cannot_read_or_write
+ - Tests\Feature\DeskTest::test_login_failure_success_and_logout
+ - Tests\Feature\DeskTest::test_member_later_subscription_edit_and_search
+ - Tests\Feature\DeskTest::test_invalid_phone_duplicate_and_unknown_plan_are_rejected
+ - Tests\Feature\DeskTest::test_dashboard_filters_and_seed_are_consistent
+ - Tests\Feature\DeskTest::test_directory_query_count_does_not_grow_with_the_page
+ - Tests\Feature\DisplayTest::test_language_is_available_before_login_and_survives_sign_in
+ - Tests\Feature\DisplayTest::test_invalid_locale_does_not_replace_the_last_valid_choice
+ - Tests\Feature\DisplayTest::test_queue_is_a_bounded_preview_of_the_matching_directory
+ - Tests\Feature\DisplayTest::test_receipt_translation_never_translates_a_name_or_posts_money
+ - Tests\Feature\DisplayTest::test_field_and_debt_errors_change_language_without_changing_the_ledger
+ - Tests\Feature\HandoffTest::test_operator_can_stop_after_clearing_the_balance
+ - Tests\Feature\HandoffTest::test_separate_renewal_retires_the_old_offer
+ - Tests\Feature\HandoffTest::test_pause_rechecks_a_previously_visible_offer
+ - Tests\Feature\HandoffTest::test_late_review_starts_today_and_requires_authentication
+ - Tests\Feature\ProfileQueryTest::test_one_member_eight_receipts_constant_reads
+ - Tests\Feature\ProfileQueryTest::test_mixed_ledgers_keep_each_members_own_link

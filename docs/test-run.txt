@@ -1,0 +1,50 @@
+
+   PASS  Tests\Unit\MoneyTest
+  ✓ integer minor units round trip
+  ✓ excess precision is not rounded
+
+   PASS  Tests\Feature\BillingTest
+  ✓ debt blocks renewal until a separate full payment                    0.26s  
+  ✓ receipt failure rolls back cycle and version                         0.01s  
+  ✓ invalid and excess amounts leave no trace                            0.03s  
+  ✓ fee and actor cannot be overridden                                   0.05s  
+  ✓ replay cannot charge twice                                           0.02s  
+  ✓ frozen debt can be paid but renewal and double freeze fail           0.04s  
+  ✓ auto resume at midnight and no extra extension                       0.02s  
+  ✓ prepaid boundaries survive early resume                              0.02s  
+  ✓ invalid freeze or resume does not change active contract             0.01s  
+  ✓ expired contract restarts from payment day                           0.02s  
+  ✓ last day never disappears when resumed immediately                   0.02s  
+  ✓ a receipt keeps the name at collection time                          0.02s  
+
+   PASS  Tests\Feature\CalendarTest
+  ✓ a freeze never mints or loses prepaid days                           1.08s  
+
+   PASS  Tests\Feature\DeskTest
+  ✓ guest cannot read or write                                           0.01s  
+  ✓ login failure success and logout                                     0.24s  
+  ✓ member later subscription edit and search                            0.05s  
+  ✓ invalid phone duplicate and unknown plan are rejected                0.02s  
+  ✓ dashboard filters and seed are consistent                            0.18s  
+  ✓ directory query count does not grow with the page                    0.13s  
+
+   PASS  Tests\Feature\DisplayTest
+  ✓ language is available before login and survives sign in              0.15s  
+  ✓ invalid locale does not replace the last valid choice                0.22s  
+  ✓ queue is a bounded preview of the matching directory                 0.16s  
+  ✓ receipt translation never translates a name or posts money           0.14s  
+  ✓ field and debt errors change language without changing the ledger    0.13s  
+
+   PASS  Tests\Feature\HandoffTest
+  ✓ operator can stop after clearing the balance                         0.03s  
+  ✓ separate renewal retires the old offer                               0.04s  
+  ✓ pause rechecks a previously visible offer                            0.04s  
+  ✓ late review starts today and requires authentication                 0.03s  
+
+   PASS  Tests\Feature\ProfileQueryTest
+  ✓ one member eight receipts constant reads                             0.03s  
+  ✓ mixed ledgers keep each members own link                             0.13s  
+
+  Tests:    32 passed (387 assertions)
+  Duration: 3.37s
+

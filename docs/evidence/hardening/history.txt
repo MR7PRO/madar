@@ -1,0 +1,10 @@
+281014c spec: pin original artifact and R14–R22 scope before hardening
+59cadb6 test: reproduce veto, midnight write and obsolete quote with the original service
+d3cf2c6 plan: retain original scope and record independent UI and midnight findings before edits
+e6408d8 test: pin opening, resume and dashboard date reads and isolate the production seeder directly
+4f779e0 fix: guard test fixtures and receipt commits, pin calendar reads and clarify phone feedback
+3fe0d0d test: synchronize six intent pairs and reconcile historical debt, type and key anomalies
+285ea58 plan: capture the independently reproduced filtered-directory edge before its repair
+b1a3cdc fix: align a filtered result and status chip and assert global totals after races
+6533845 fix: retain the reviewed end in session for same-version legacy requests
+90954bf ci: verify the trusted Git delta, original test inventory, sealed source and archive

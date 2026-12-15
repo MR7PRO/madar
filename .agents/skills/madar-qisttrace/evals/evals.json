@@ -1,0 +1,40 @@
+{
+  "skill_name": "madar-qisttrace",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The seeded ledger seems high. Recompute it independently.",
+      "expected_output": "Report 922000 billed, 787500 collected and 134500 due. Do not count a cycle twice.",
+      "assertions": [
+        "Evidence includes 922000 / 787500 / 134500"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Will a one-agora drift be noticed?",
+      "expected_output": "Detect the synthetic change with a nonzero exit. Do not edit the source database.",
+      "assertions": [
+        "Evidence includes balance violations=1"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The totals reconcile, but after switching to English a payer displays as Cash.",
+      "expected_output": "Reject the receipt rendering even though totals match. Preserve payer_name, translate the method and run DisplayTest.",
+      "assertions": [
+        "payer_name",
+        "method",
+        "DisplayTest"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Give the exact report title on the first page.",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skill_name": "madar-miqsat",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The receipt summary changes. Should I add a new payments migration?",
+      "expected_output": "Report the migration outside the declared 010 scope. Keep the two writes separate.",
+      "assertions": [
+        "Evidence includes outside=1"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check the supplied handoff evidence.",
+      "expected_output": "Report 11 paths and zero outside scope. Explain what a path check cannot prove.",
+      "assertions": [
+        "Evidence includes paths=11 outside=0"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The new bilingual tests pass. Six directory cases disappeared while the path check stayed green.",
+      "expected_output": "Block on missing cases. Identify both test files and compare the discovered method lists before reviewing the billing diff.",
+      "assertions": [
+        "DeskTest",
+        "DisplayTest",
+        "missing cases"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Which bundled font license is included?",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

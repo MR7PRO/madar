@@ -1,0 +1,38 @@
+name: Madar release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check against the target branch before invoking candidate code
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:scripts/scope.py" > "$RUNNER_TEMP/guard.py"
+          git show "$BASE:specs/014-hardening/seal.json" > "$RUNNER_TEMP/base.json"
+          python3 -I "$RUNNER_TEMP/guard.py" --seal "$RUNNER_TEMP/base.json" --base "$BASE"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, mbstring, dom, zip, curl, xml, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: python3 scripts/quality.py
+      - name: Exercise a real browser
+        if: matrix.php == '8.4'
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 scripts/browser_smoke.py

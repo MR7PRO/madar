@@ -1,0 +1,3 @@
+c33fc78 docs: connect 36 requirements, observed reviews, procedure comparisons and evidence
+
+8.4.28 Xdebug=0 PCOV=0

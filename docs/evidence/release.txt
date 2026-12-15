@@ -1,0 +1,45 @@
+Historical record of the preceding Arabic-only revision. For the current runtime see runtime.txt.
+Release candidate, Linux, fresh ZIP extractions, populated Composer cache.
+The only subsequent changes are this evidence and the task ledger.
+
+Madar | Linux | PHP 8.2.32
+PASS | PHP requirements and temporary file writes
+Package operations: 106 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.2.32
+PASS | PHP requirements and temporary file writes
+  Tests:    27 passed (339 assertions)
+PASS | 2 PHP workers | accepted=1 stale=1 | balance=44000 | receipts added=1
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Package operations: 74 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+READY | php artisan serve
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+READY | php artisan serve
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Package operations: 32 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+  Tests:    27 passed (339 assertions)
+PASS | 2 PHP workers | accepted=1 stale=1 | balance=44000 | receipts added=1
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout

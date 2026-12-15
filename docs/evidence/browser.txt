@@ -1,0 +1,2 @@
+PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout

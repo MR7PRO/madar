@@ -1,0 +1,40 @@
+{
+  "skill_name": "madar-bidayascope",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A temp ZIP cannot be written, then Artisan cannot load vendor.",
+      "expected_output": "Classify the first failed write as primary. Do not execute later steps.",
+      "assertions": [
+        "Evidence includes exit=13"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fresh folder, setup called before install.",
+      "expected_output": "Report missing autoloader without a PHP fatal error.",
+      "assertions": [
+        "Evidence includes exit=14"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "CMD launched the previous package. Can the next ZIP be marked verified on Windows from Linux results?",
+      "expected_output": "Report prior owner confirmation, record the current Linux run and leave the current Windows extraction open.",
+      "assertions": [
+        "previous",
+        "Linux",
+        "Windows"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What CSS sets the login title size on a smartphone?",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

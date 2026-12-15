@@ -1,0 +1,47 @@
+diff --git a/app/Http/Controllers/PaymentController.php b/app/Http/Controllers/PaymentController.php
+index 3ad5867..6486989 100644
+--- a/app/Http/Controllers/PaymentController.php
++++ b/app/Http/Controllers/PaymentController.php
+@@ -51 +51,17 @@ public function show(Payment $payment): View
+-        return view('payments.show', ['payment' => $payment->load('cycle.subscription.member')]);
++        $payment->load('cycle.subscription.member', 'cycle.subscription.plan');
++
++        return view('payments.show', [
++            'payment' => $payment,
++            'offer' => $payment->canOfferRenewal(),
++        ]);
++    }
++
++    public function renewal(Payment $payment): View|RedirectResponse
++    {
++        $payment->load('cycle.subscription.member', 'cycle.subscription.plan');
++        if (! $payment->canOfferRenewal()) {
++            return to_route('payments.show', $payment)
++                ->withErrors(['receipt' => 'لم يعد التجديد متاحًا من هذا الوصل. راجع حالة الاشتراك الحالية.']);
++        }
++
++        return view('payments.renewal', ['payment' => $payment, 's' => $payment->cycle->subscription]);
+diff --git a/app/Models/Payment.php b/app/Models/Payment.php
+index eec98eb..61628d6 100644
+--- a/app/Models/Payment.php
++++ b/app/Models/Payment.php
+@@ -23,0 +24,13 @@ public function user(): Relations\BelongsTo
++    public function canOfferRenewal(): bool
++    {
++        if ($this->purpose !== 'settle' || $this->balance_after !== 0) {
++            return false;
++        }
++
++        $subscription = $this->cycle->subscription;
++
++        return $subscription->balance === 0
++            && $subscription->state() !== 'frozen'
++            && ! $subscription->payments()->where('payments.id', '>', $this->id)->exists();
++    }
++
+diff --git a/routes/web.php b/routes/web.php
+index c331e43..ad93398 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -22,0 +23 @@
++    Route::get('/payments/{payment}/renewal', [PaymentController::class, 'renewal'])->name('payments.renewal');

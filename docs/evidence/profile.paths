@@ -1,0 +1,3 @@
+resources/views/members/show.blade.php
+resources/views/payments/table.blade.php
+tests/Feature/ProfileQueryTest.php

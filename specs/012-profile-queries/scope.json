@@ -1,0 +1,8 @@
+{
+  "feature": "012",
+  "allowed": [
+    "tests/Feature/ProfileQueryTest.php",
+    "resources/views/payments/table.blade.php",
+    "resources/views/members/show.blade.php"
+  ]
+}

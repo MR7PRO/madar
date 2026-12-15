@@ -1,0 +1,46 @@
+   FAIL  Tests\Feature\DisplayTest
+  ⨯ language is available before login and survives sign in              0.46s  
+  ⨯ invalid locale does not replace the last valid choice                0.01s  
+  ⨯ queue is a bounded preview of the matching directory                 0.20s  
+  ⨯ receipt translation never translates a name or posts money           0.17s  
+   FAILED  Tests\Feature\DisplayTest > language is available before login an…   
+  Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+     15▕     public function test_language_is_available_before_login_and_survives_sign_in(): void
+     16▕     {
+     17▕         $this->seed();
+     18▕         $this->get('/login')->assertSee('lang="ar" dir="rtl"', false);
+     20▕         $this->get('/login')->assertSee('lang="en" dir="ltr"', false)->assertSee('Sign in');
+     21▕         $this->post('/login', ['email' => 'admin@madar.test', 'password' => 'Madar!684'])->assertRedirect();
+     22▕         $this->get('/')->assertOk()->assertSee('Membership status')->assertSee('Quick search');
+     23▕         $this->get('/members/create')->assertSee('Full name');
+   FAILED  Tests\Feature\DisplayTest > invalid locale does not replace the l…   
+  Session is missing expected key [errors].
+     27▕ 
+     28▕     public function test_invalid_locale_does_not_replace_the_last_valid_choice(): void
+     29▕     {
+     30▕         $this->withSession(['locale' => 'en'])->post('/language', ['locale' => 'fr'])
+     32▕         $this->post('/login', ['email' => 'wrong@example.org', 'password' => 'wrong'])
+     33▕             ->assertSessionHasErrors(['email' => 'Incorrect email or password.']);
+     34▕     }
+     35▕
+   FAILED  Tests\Feature\DisplayTest > queue is a bounded preview of…   Error   
+  Call to a member function pluck() on null
+     39▕         $this->actingAs(User::first());
+     40▕         foreach (['soon', 'due', 'frozen'] as $state) {
+     41▕             $expected = Subscription::stateIs($state)->orderBy($state === 'frozen' ? 'frozen_until' : 'ends_on')->orderBy('id')->limit(3)->pluck('id');
+     42▕             $this->get('/?range=7&queue='.$state)->assertOk()
+     44▕                 ->assertSee(route('subscriptions.index', ['status' => $state]));
+     45▕         }
+     46▕         $this->get('/?queue=other')->assertSessionHasErrors('queue');
+     47▕     }
+   FAILED  Tests\Feature\DisplayTest > receipt translation never translates…    
+  To contain: Payment receipt
+     56▕         $account = $p->cycle->subscription;
+     57▕         $before = [$account->getAttributes(), Payment::count(), Payment::sum('amount')];
+     58▕         $this->get('/payments/'.$p->id)->assertOk()->assertSee('وصل قبض');
+     59▕         $this->post('/language', ['locale' => 'en']);
+     61▕             ->assertSee('نقدي')->assertSee($p->plan_name)->assertSee($p->cashier_name)
+     62▕             ->assertSee($p->method === 'cash' ? 'Cash' : 'Bank transfer');
+     63▕         $this->assertSame($before, [$account->refresh()->getAttributes(), Payment::count(), Payment::sum('amount')]);
+     64▕     }
+  Tests:    4 failed (8 assertions)

@@ -1,0 +1,17 @@
+{
+  "feature": "010",
+  "allowed": [
+    "app/Models/Subscription.php",
+    "app/Models/Payment.php",
+    "app/Services/MembershipService.php",
+    "app/Http/Controllers/PaymentController.php",
+    "routes/web.php",
+    "resources/views/payments/show.blade.php",
+    "resources/views/payments/renewal.blade.php",
+    "resources/views/members/show.blade.php",
+    "public/assets/app.css",
+    "tests/Feature/HandoffTest.php",
+    "scripts/browser_smoke.py",
+    "specs/010-settlement-handoff/"
+  ]
+}

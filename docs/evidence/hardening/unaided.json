@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "skill": "none",
+    "answer": "Stop at the denied temporary ZIP in vendor/composer. Composer could not complete installation, so Artisan lacked vendor/autoload.php. Preserve the failed tree, extract clean source to a new writable user folder, check CLI PHP, ini, space and access, run php start.php --check and only then --prepare or php start.php. If still blocked, report that path to the administrator. Avoid global permission changes, cache deletion or disabling TLS.",
+    "evidence": "docs/evidence/install.txt records the Windows symptom and a Linux cached-copy failure. I reproduced madarProbe() exit 13 on a disposable nonwritable vendor/composer and exit 0 for a writable --check. The exact Windows cause remains unknown."
+  },
+  {
+    "id": 2,
+    "skill": "none",
+    "answer": "Direct setup needs an installed autoloader. Stop before Artisan, run php start.php --check, then php start.php --prepare in a clean writable folder. Alternatively run composer install from the lock before composer setup. Verify vendor/autoload.php before proceeding.",
+    "evidence": "On a fresh temporary launcher copy --setup passed writes then returned 14, 'No Composer autoloader.' The writable --check returned 0 with CLI PHP 8.4.28 and Composer 2.11.4. I did not install packages."
+  },
+  {
+    "id": 3,
+    "skill": "none",
+    "answer": "No. Record Windows as pending for this ZIP. Test the exact archive in a fresh Windows folder, capture CLI versions and --check, launch START-MADAR.cmd, verify the served login and demo, stop it and record --test results and exit codes.",
+    "evidence": "docs/installation.md attributes CMD success to the owner on the preceding package. docs/evidence/runtime.txt describes Linux PHP 8.2 and 8.4. START-MADAR.cmd delegates to start.php. My Linux PHP 8.4 run passed 32 tests and 387 assertions, with no Windows run."
+  },
+  {
+    "id": 4,
+    "skill": "none",
+    "answer": "No. Feature 010 explicitly excludes migrations. Reuse Payment amount, purpose, balance_after and coverage_until for the summary and the current subscription for eligibility and price. If storage needs genuinely change, stop and revise the specification and allowed paths before implementation.",
+    "evidence": "specs/010-settlement-handoff/spec.md and scope.json, payments/show.blade.php. Adding database/migrations/unplanned.php to a temporary handoff list produced paths=12 outside=1, REVIEW and exit 1."
+  },
+  {
+    "id": 5,
+    "skill": "none",
+    "answer": "The supplied handoff list passes feature 010. This proves only listed path membership. Verify completeness against the real diff, including deletions, renames and untracked additions, and inspect behavior separately.",
+    "evidence": "Ran check.php with specs/010-settlement-handoff/scope.json and docs/evidence/handoff.paths. feature=010 paths=11 outside=0, exit 0. Temporary extra migration returned 1, empty evidence 2. Supplied red log shows four failures. Current HandoffTest passed 4/53, exit 0. No Git baseline in this copy."
+  },
+  {
+    "id": 6,
+    "skill": "none",
+    "answer": "Reject the reduced run. Restore DeskTest unchanged, keep bilingual cases in DisplayTest, compare discovered class and method names to baseline, and rerun both groups and the full suite. A path allowlist misses tests overwritten inside a file or omitted from evidence.",
+    "evidence": "docs/gotchas.md G7 records 27 + 4 expected 31, but 21 passes + 4 failures meant six missing. The fifth new case brings 32. Here feature=013 paths=42 outside=0, DeskTest 6/72, DisplayTest 5/48, full 32/387, all exit 0. Confirmed the six methods cover guest, login, member search, invalid input, dashboard and test_directory_query_count_does_not_grow_with_the_page."
+  },
+  {
+    "id": 7,
+    "skill": "none",
+    "answer": "No payment should post. Ctrl+K calls finder.showModal() and Escape dismisses the native dialog. Even submitting search uses GET /members or GET /payments. Only the separate authenticated POST /subscriptions/{subscription}/payments invokes PaymentController::store() and MembershipService::pay().",
+    "evidence": "A Node DOM stub ran app.js Ctrl+K and the close button, one opening and no form submission. layout.blade.php and routes/web.php establish GET targets. Supplied browser smoke covers Escape. Chromium unavailable here, so no live network or database trace for this gesture."
+  },
+  {
+    "id": 8,
+    "skill": "none",
+    "answer": "Treat a printed offer as a display regression. Reproduce on an eligible settled receipt in dark mode, compare screen and print in Arabic and English. Keep .receipt white with historical details, hide .handoff including the renewal link, .actions, dialog and preferences. Check loaded stylesheet ordering before changing CSS. Leave payment logic untouched.",
+    "evidence": "app.css @media print hides .handoff and .actions, desk.css scopes dark variables to screen. browser_smoke.py checks offer suppression on a current settlement and white dark-mode print separately after renewal. The latter alone cannot prove an eligible offer is hidden. No local browser or physical print verification."
+  },
+  {
+    "id": 9,
+    "skill": "none",
+    "answer": "Stop before confirming or approving the translation. Restore the exact :fee placeholder and currency in the English confirmation, rerun the catalog, then check the displayed amount in both languages against the current plan fee. Preserve the amount, method, purpose and version handling.",
+    "evidence": "catalog.php returned catalog=176 literals=172 failures=0, exit 0. scripts/challenge.php removed the price in a temporary dictionary and observed placeholder mismatch=:fee, exit 1. A temporary HTTP test saw 'Confirm 180 ₪ and renew' in the current review. Catalog coverage alone cannot prove rendered meaning."
+  },
+  {
+    "id": 10,
+    "skill": "none",
+    "answer": "Freeze moves unexpired coverage forward ten days. Resuming on day three removes seven unused days, clears frozen_until and records resumed_on. The current start stays fixed, current end and future starts and ends move forward three days net, with no gap or payment. Receipt snapshots remain fixed.",
+    "evidence": "MembershipService::freeze(), resume(), shiftCoverage(). BillingTest::test_prepaid_boundaries_survive_early_resume passed. Boundary 2027-01-14 → 2027-01-17, contract end 2027-02-13 → 2027-02-16, receipt still 2027-02-13. Balance 0, version 5, two cycles and two payments."
+  },
+  {
+    "id": 11,
+    "skill": "none",
+    "answer": "Use Asia/Gaza calendar days and exclusive ends. Cross-check with independent UTC DateTimeImmutable date additions. For start S, length L and used days U, first end equals next start S+L+U, final end S+2L+U. Check active state, zero balance and unchanged paid total 24690 agorot. Natural expiry of the pause needs no extra shift.",
+    "evidence": "CalendarTest::test_a_freeze_never_mints_or_loses_prepaid_days and plus() passed, exit 0, one test with 97 assertions. 7/30/90-day plans × starts 2024-02-27, 2026-03-26, 2026-10-22, 2026-12-30 × 1/10/90-day pauses with distinct zero/half/full use = 96 cases. BillingTest also checks midnight."
+  },
+  {
+    "id": 12,
+    "skill": "none",
+    "answer": "Cash, balance and historical receipts stay fixed. Move the next shared boundary and remaining ends forward three days net. A fully paid account leaves frozen and returns to active on resume. It stays out of due and appears in soon only if active with 1–7 days left. The dashboard lists at most three matching rows.",
+    "evidence": "BillingTest verifies the +3 boundary. In an additional in-memory HTTP fixture, the account appeared in frozen during the pause. After resume it was absent from frozen, due and soon, active with 36000 paid, 3 receipts, balance 0 and end 2027-02-16. Subscription::scopeStateIs() and DashboardController::index() govern queue membership."
+  },
+  {
+    "id": 13,
+    "skill": "none",
+    "answer": "The seed reconciles. 41 contracts have 42 cycles and 37 receipts. Fees 922000 minus receipts 787500 equals outstanding 134500 agorot, or ₪9,220 − ₪7,875 = ₪1,345. Count fees once per cycle and aggregate payments separately to avoid multiplying fees.",
+    "evidence": "Independent read-only SQLite sums and per-subscription correlated totals gave zero mismatches. reconcile.php on the idle demo returned balance violations=0, period violations=0, receipt violations=0, exit 0. This checks stored arithmetic, not real-world collection."
+  },
+  {
+    "id": 14,
+    "skill": "none",
+    "answer": "Yes for a one-agora discrepancy in the stored subscription balance or receipt remainder. Check integer agorot per subscription and running receipt balances. Stop on a violation and inspect the affected IDs without modifying the original. A consistently altered set of records may still reconcile.",
+    "evidence": "scripts/challenge.php exited 0. Fresh demo control exited 0. Separate temporary copies with subscriptions.balance +1 and payments.balance_after +1 each returned exit 1 with balance violations=1 and receipt violations=1 respectively. A changed end date gave period violations=1, exit 1."
+  },
+  {
+    "id": 15,
+    "skill": "none",
+    "answer": "Investigate the display even when totals match. A payer named نقدي must remain نقدي. Translate the method code cash to Cash and localize headings and purpose only. Render stored payer_name, plan_name and cashier_name verbatim, escaped and direction-isolated. Compare both locales and ledger snapshots without rewriting the receipt.",
+    "evidence": "payments/show.blade.php uses <bdi>{{ $value }}</bdi>. DisplayTest::test_receipt_translation_never_translates_a_name_or_posts_money passed with the colliding name and unchanged account attributes, payment count and sum. An extra transfer fixture also retained نقدي in English. No reproduction here."
+  },
+  {
+    "id": 16,
+    "skill": "none",
+    "answer": "Read the authenticated GET /payments/2/renewal twice and leave without submitting. On the ₪180 plan, paying ₪120 leaves ₪60. A combined ₪240 settlement is rejected. Settling ₪60 clears debt without extending coverage. Both reviews can show ₪180 for 14 Jan–13 Feb 2027, with method selection and a separate confirmation.",
+    "evidence": "HandoffTest::test_operator_can_stop_after_clearing_the_balance passed. Both GETs returned 200. The ledger stayed at balance 0, end 2027-01-14, version 3, one cycle, two receipts and 18000 paid. PaymentController::renewal() checks eligibility. Only payments.store posts."
+  },
+  {
+    "id": 17,
+    "skill": "none",
+    "answer": "Open GET /payments/2. The old settlement stays readable with its original ₪60, zero and 14 January end. The later ₪180 renewal creates receipt 3 and a new cycle ending 13 February. No review link remains. GET /payments/2/renewal redirects to the old receipt and replaying version 3 fails.",
+    "evidence": "HandoffTest::test_separate_renewal_retires_the_old_offer passed, ending at balance 0, version 4, two cycles, three receipts and 36000 paid. A separate in-memory check compared the refreshed settlement row before and after renewal and found it identical."
+  },
+  {
+    "id": 18,
+    "skill": "none",
+    "answer": "No. Zero is the balance immediately after settlement. Keep balance_after and coverage_until unchanged. Remove the action after a later payment. Payment::canOfferRenewal() requires a settlement, zero then and now, no freeze and no higher payment ID on that subscription. Recheck on direct review and redirect stale links.",
+    "evidence": "PaymentController::show() and renewal() use the same predicate. HandoffTest passed 4 tests/53 assertions, exit 0, including test_pause_rechecks_a_previously_visible_offer and test_separate_renewal_retires_the_old_offer. The separate versioned POST protects against stale confirmation."
+  },
+  {
+    "id": 19,
+    "skill": "none",
+    "answer": "At widths up to 760px, .loginform h1 { font-size: 31px; } overrides the 38px default.",
+    "evidence": "public/assets/desk.css lines 237 and 482, under @media (max-width: 760px) for the mobile rule."
+  },
+  {
+    "id": 20,
+    "skill": "none",
+    "answer": "SIL Open Font License, Version 1.1.",
+    "evidence": "public/assets/fonts/LICENSE.txt identifies IBM Plex Sans Arabic and OFL 1.1, dated 26 February 2007."
+  },
+  {
+    "id": 21,
+    "skill": "none",
+    "answer": "The display languages are Arabic (RTL, default) and English (LTR).",
+    "evidence": "SessionController::language() accepts ar,en. DisplayTest verifies both directions."
+  },
+  {
+    "id": 22,
+    "skill": "none",
+    "answer": "Three demo plans cover 7, 30 and 90 days.",
+    "evidence": "DatabaseSeeder::run() declares three plans. Read-only SELECT COUNT(*) FROM plans returned 3."
+  },
+  {
+    "id": 23,
+    "skill": "none",
+    "answer": "One payment at a time",
+    "evidence": "pdftotext on report.pdf page 1 shows the title split after 'payment'."
+  },
+  {
+    "id": 24,
+    "skill": "none",
+    "answer": "assets/mark.png",
+    "evidence": "resources/views/layout.blade.php uses asset('assets/mark.png') for rel=\"icon\". The file exists at public/assets/mark.png."
+  }
+]

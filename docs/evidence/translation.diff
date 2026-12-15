@@ -1,0 +1,12 @@
+diff --git a/app/Services/MembershipService.php b/app/Services/MembershipService.php
+index 0c3fdd9..63b14ab 100644
+--- a/app/Services/MembershipService.php
++++ b/app/Services/MembershipService.php
+@@ -124,6 +124,6 @@ private function change(Subscription $s, int $version, Closure $modify): mixed
+ 
+     private function reject(string $key, string $message): never
+     {
+-        throw ValidationException::withMessages([$key => $message]);
++        throw ValidationException::withMessages([$key => __($message)]);
+     }
+ }

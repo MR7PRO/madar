@@ -1,0 +1,53 @@
+Bilingual source candidate cbaa16c. Linux, isolated extractions, locally cached Composer packages. Selected command output.
+
+PHP 8.2
+Madar | Linux | PHP 8.2.32
+PASS | PHP requirements and temporary file writes
+Package operations: 106 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.2.32
+PASS | PHP requirements and temporary file writes
+  Tests:    32 passed (387 assertions)
+  Duration: 3.79s
+PASS | 2 PHP workers | accepted=1 stale=1 | balance=44000 | receipts added=1
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0
+
+PHP 8.4
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Package operations: 74 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+.env: OK
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+Package operations: 32 installs, 0 updates, 0 removals
+Madar | Linux | PHP 8.4.28
+PASS | PHP requirements and temporary file writes
+  Tests:    32 passed (387 assertions)
+  Duration: 3.45s
+PASS | 2 PHP workers | accepted=1 stale=1 | balance=44000 | receipts added=1
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0
+   INFO  Blade templates cached successfully.  
+   INFO  Routes cached successfully.  

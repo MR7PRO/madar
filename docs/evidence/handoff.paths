@@ -1,0 +1,11 @@
+app/Http/Controllers/PaymentController.php
+app/Models/Payment.php
+app/Models/Subscription.php
+app/Services/MembershipService.php
+public/assets/app.css
+resources/views/members/show.blade.php
+resources/views/payments/renewal.blade.php
+resources/views/payments/show.blade.php
+routes/web.php
+scripts/browser_smoke.py
+tests/Feature/HandoffTest.php

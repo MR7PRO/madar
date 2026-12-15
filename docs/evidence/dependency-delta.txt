@@ -1,0 +1,10 @@
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 0 installs, 0 updates, 6 removals
+  - Removing laravel/pail (v1.3.0)
+  - Removing laravel/pint (v1.30.7)
+  - Removing laravel/sail (v1.72.0)
+  - Removing laravel/tinker (v2.11.1)
+  - Removing psy/psysh (v0.12.24)
+  - Removing symfony/yaml (v7.4.26)
+Writing lock file

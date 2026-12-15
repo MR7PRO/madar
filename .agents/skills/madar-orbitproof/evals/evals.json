@@ -1,0 +1,40 @@
+{
+  "skill_name": "madar-orbitproof",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Freeze a prepaid plan for ten days and return after three.",
+      "expected_output": "Both adjacent boundaries move by three days and receipts are unchanged.",
+      "assertions": [
+        "Evidence includes test_prepaid_boundaries_survive_early_resume"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit date-only arithmetic over a leap day and a year end.",
+      "expected_output": "Execute 96 combinations, report 97 assertions and distinguish them from PHPUnit tests.",
+      "assertions": [
+        "Evidence includes 97 assertions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A prepaid account pauses ten days and returns after three. Should cash, the next boundary or the queue change?",
+      "expected_output": "Both future edges move by three days, the frozen filter clears, the fee and number of receipts stay unchanged.",
+      "assertions": [
+        "three days",
+        "frozen",
+        "receipts"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How many demo plans are there?",
+      "expected_output": "Answer directly without a MADAR procedure.",
+      "assertions": [
+        "primary=none"
+      ],
+      "negative": true
+    }
+  ]
+}

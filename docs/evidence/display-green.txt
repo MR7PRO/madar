@@ -1,0 +1,11 @@
+
+   PASS  Tests\Feature\DisplayTest
+  ✓ language is available before login and survives sign in              0.42s  
+  ✓ invalid locale does not replace the last valid choice                0.22s  
+  ✓ queue is a bounded preview of the matching directory                 0.18s  
+  ✓ receipt translation never translates a name or posts money           0.16s  
+  ✓ field and debt errors change language without changing the ledger    0.13s  
+
+  Tests:    5 passed (48 assertions)
+  Duration: 1.15s
+

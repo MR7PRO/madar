@@ -1,0 +1,10 @@
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0

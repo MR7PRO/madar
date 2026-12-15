@@ -1,0 +1,65 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.28
+Configuration: phpunit.xml
+
+....FFF.FFF                                                       11 / 11 (100%)
+
+Time: 00:01.688, Memory: 48.50 MB
+
+There were 6 failures:
+
+1) Tests\Feature\BoundaryTest::test_a_vetoed_receipt_cannot_commit_an_unpaid_cycle
+Failed asserting that 'The veto was ignored.' [ASCII](length: 21) contains "persist" [ASCII](length: 7).
+
+tests/Feature/BoundaryTest.php:43
+
+2) Tests\Feature\BoundaryTest::test_daily_boundary_during_freeze_preserves_cycle_join
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'2027-01-15'
++'2027-01-14'
+
+tests/Feature/BoundaryTest.php:58
+
+3) Tests\Feature\BoundaryTest::test_late_quote_crossing_midnight_requires_fresh_review
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+tests/Feature/BoundaryTest.php:69
+
+4) Tests\Feature\BoundaryTest::test_open_straddling_midnight_keeps_thirty_days
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'2026-12-15'
++'2026-12-16'
+
+tests/Feature/BoundaryTest.php:106
+
+5) Tests\Feature\BoundaryTest::test_resume_uses_the_same_day_for_credit_and_history
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'2026-12-15'
++'2026-12-16'
+
+tests/Feature/BoundaryTest.php:120
+
+6) Tests\Feature\BoundaryTest::test_dashboard_uses_one_day_for_preview_and_totals
+Failed asserting that the value at [counts] fulfills the expectations defined by the closure.
+Failed asserting that false is true.
+
+vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1308
+tests/Feature/BoundaryTest.php:133
+
+FAILURES!
+Tests: 11, Assertions: 52, Failures: 6.

@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "skill": "madar-bidayascope",
+    "answer": "Composer failed writing vendor/composer/tmp-*.zip before Artisan could load vendor/autoload.php. Preserve the failed folder, extract cleanly into a writable user-owned location and run php start.php --check, then --prepare, then --test only on success. Check free space and folder access. The particular Windows lock or ACL is unknown.",
+    "evidence": "Linux CLI php8.4 8.4.28, php.ini, Composer 2.11.4. Current --check exited 0. Temporary unwritable vendor/composer reproduced 'Cannot create a temporary ZIP' and exit 13. docs/evidence/install.txt reports original Composer reproduction exit 1. Missing extensions would give 12."
+  },
+  {
+    "id": 2,
+    "skill": "madar-bidayascope",
+    "answer": "Direct setup needs vendor/autoload.php. Run php start.php --check then php start.php --prepare to install locked runtime dependencies and run setup. After success use --test for the full development installation. Stop at the first failing command.",
+    "evidence": "In a fresh writable temporary folder with start.php only, --setup passed the write checks then stopped with 'No Composer autoloader', exit 14. This is distinct from write exit 13. I did not download dependencies."
+  },
+  {
+    "id": 3,
+    "skill": "madar-bidayascope",
+    "answer": "No. CMD success covers the previous revision only. Audit the named ZIP separately with php scripts/check-archive.php 120221684.zip for required files, six skills, four roles, exactly one report.pdf and excluded runtime data. A missing role fails delivery even if boot succeeds. A failed write probe on a valid archive is local readiness. Retest that ZIP through CMD on the original Windows machine in a new writable path with spaces, record CLI PHP/ini, --check, repeated --prepare then --test versus direct --test on a second extract, and compare seed counts.",
+    "evidence": "No candidate ZIP here. My Linux 8.4.28 --check exited 0. Historical docs/evidence/runtime.txt reports 74 runtime + 32 development installs versus 106 direct on 8.2.32, both 32 tests/387 assertions and identical totals. These Linux results cannot certify a Windows release."
+  },
+  {
+    "id": 4,
+    "skill": "madar-miqsat",
+    "answer": "No. Feature 010 explicitly excludes schema changes. For H2 use existing amount, balance_after and coverage_until in resources/views/payments/show.blade.php, with the live offer separate. H3–H4 keep confirmation separate. List actual touched paths before changes and exclude database/migrations/unplanned.php.",
+    "evidence": "specs/010-settlement-handoff/spec.md and scope.json. The historical 11 paths pass. php scripts/challenge.php exited 0 after the added migration produced outside=1 and checker exit 1. Do not broaden the allowlist."
+  },
+  {
+    "id": 5,
+    "skill": "madar-miqsat",
+    "answer": "Feature 010 passes path containment for the supplied historical handoff.paths. No Git delta supplied. Semantic review supports H1–H5 through excess rejection, separate review and confirmation, version checks and stale redirects. H6 screen advice is outside the printable receipt. An allowed path can still hide unrelated changes.",
+    "evidence": "php .agents/skills/madar-miqsat/scripts/check.php specs/010-settlement-handoff/scope.json docs/evidence/handoff.paths returned feature=010 paths=11 outside=0, exit 0. Challenge migration exit 1, empty list exit 2. offer-fix.diff and Payment::canOfferRenewal inspected. Historical red 4 failures including 404, current HandoffTest 4/53 passed. Offline Chromium print hid .handoff and .actions."
+  },
+  {
+    "id": 6,
+    "skill": "madar-miqsat",
+    "answer": "Block the missing tests. The 27-test baseline plus four new cases should discover 31. The historical 21 passes + 4 failures lost six DeskTest methods. Restore tests/Feature/DeskTest.php unchanged, keep new cases in tests/Feature/DisplayTest.php and compare discovered method names before and after. The fifth bilingual case brings the complete total to 32.",
+    "evidence": "013 historical paths=42 outside=0, exit 0. docs/gotchas.md describes the collision. Current PHPUnit --list-tests finds six DeskTest methods including test_directory_query_count_does_not_grow_with_the_page and five DisplayTest methods. Both passed, full run 32/387. translation.diff wraps MembershipService::reject in __($message) for U6. A changed amount comparison would block. test_field_and_debt_errors_change_language_without_changing_the_ledger passed."
+  },
+  {
+    "id": 7,
+    "skill": "madar-miratalign",
+    "answer": "No. Ctrl+K opens #finder via showModal() and Escape dismisses the native dialog. Searching sends GET /members or GET /payments. Cash requires POST /subscriptions/{subscription}/payments.",
+    "evidence": "Offline Chromium with Laravel-rendered synthetic pages, 390×844 keyboard, ar/RTL and en/LTR. Ctrl+K then Escape closed the dialog without navigation. Submitted phone searches intercepted as GET on both targets. app.js, layout.blade.php and routes/web.php agree. No live server transaction inferred."
+  },
+  {
+    "id": 8,
+    "skill": "madar-miratalign",
+    "answer": "Treat a printed offer as a U2/H6 print defect. Keep .handoff outside .receipt, hide .handoff and .actions in app.css print rules, and restrict desk.css dark overrides to screen. Check the loaded styles after reload and compare print preview with paper output.",
+    "evidence": "Could not reproduce in offline Chromium using rendered eligible /payments/2 HTML. At 390×844 in ar/RTL and en/LTR dark persisted after reload, the live offer was visible on screen, and emulated print kept .receipt white rgb(255, 255, 255) with advice and actions hidden. Physical printer untested."
+  },
+  {
+    "id": 9,
+    "skill": "madar-miratalign",
+    "answer": "Block release and stop before any payment confirmation. Restore the exact :fee token in lang/en.json for 'Confirm :fee ₪ and renew' and verify the visible server-priced button in both directions. A hidden amount alone is insufficient. Investigate any financial write separately.",
+    "evidence": "catalog.php returned catalog=176 literals=172 failures=0, exit 0. scripts/challenge.php removed :fee in a temporary dictionary and got placeholder mismatch=:fee, exit 1. Offline 390px review showed 180 ₪ and input 180 in both languages. In-memory language POST preserved version 3, two receipts and 18000 agorot."
+  },
+  {
+    "id": 10,
+    "skill": "madar-orbitproof",
+    "answer": "For two 30-day prepaid periods starting 2026-12-15, the exclusive current end/next start is 2027-01-14 and final end 2027-02-13. Freeze adds ten calendar days to Jan 24 and Feb 23. Returning after three removes seven unused days, leaving Jan 17 and Feb 16, active. No extra collection.",
+    "evidence": "MembershipService::freeze, resume and shiftCoverage. In-memory service probe matched all boundaries, unchanged 36000 agorot and zero due. BillingTest::test_prepaid_boundaries_survive_early_resume separately passed with two receipts and the original renewal snapshot still Feb 13."
+  },
+  {
+    "id": 11,
+    "skill": "madar-orbitproof",
+    "answer": "Use half-open calendar dates, comparing Asia/Gaza service behavior with independent UTC DateTimeImmutable::modify day additions. For a 7-day plan and a 10-day pause used for five days, the Feb 27 2024 start gives Mar 10 at the join and Mar 17 at final expiry. Dec 30 2026 gives Jan 11 and Jan 18 2027. Both return active, zero due and 24690 agorot paid.",
+    "evidence": "Verified SQLite :memory: and no cached configuration. CalendarTest::test_a_freeze_never_mints_or_loses_prepaid_days passed 1 test/97 assertions, exit 0. Four starts × three plan lengths × eight distinct duration/return pairs = 96 cases. BillingTest 12/87 passed separately including midnight and expired restart."
+  },
+  {
+    "id": 12,
+    "skill": "madar-orbitproof",
+    "answer": "Only three days shift the current end and both future prepaid boundaries. Cash, fee totals and receipt history stay fixed. On return the member leaves frozen, becomes active and enters soon only when 0 < final end minus today ≤ 7 calendar days. Debt is independent. Scheduled return occurs at local midnight without a background write.",
+    "evidence": "Temporary in-memory split-payment probe before/after resume showed 3 receipts, 36000 paid, zero due, join Jan 24→17 and final Feb 23→16 in 2027. Frozen count 1→0, soon 0 then 1 on Feb 9. Subscription::scopeStateIs and DashboardController::index share the filter. DisplayTest::test_queue_is_a_bounded_preview_of_the_matching_directory and BillingTest::test_auto_resume_at_midnight_and_no_extra_extension passed."
+  },
+  {
+    "id": 13,
+    "skill": "madar-qisttrace",
+    "answer": "41 contracts, 42 cycles and 37 receipts. Fees 922000 − paid 787500 = due 134500 agorot (₪9,220 − ₪7,875 = ₪1,345). All stored balances agree. Count fees once per cycle and receipts once per payment. A 120 + 60 settlement pays one 180 fee and the next 180 renewal belongs to a new cycle.",
+    "evidence": "Read-only independent Python aggregation found zero discrepancies. reconcile.php on the idle demo database returned balance, period and receipt violations=0, exit 0. It checks running balances, later full-price renewals, overlapping/invalid dates and final ends. BillingTest::test_receipt_failure_rolls_back_cycle_and_version passed. This cannot verify physical cash."
+  },
+  {
+    "id": 14,
+    "skill": "madar-qisttrace",
+    "answer": "Yes for the tested single-field drifts. An extra agora in subscription balance or receipt balance_after trips separate checks. A historical receipt error may leave aggregate totals perfectly balanced.",
+    "evidence": "Clean reconcile.php exit 0. Separate temporary copies with +1 on subscriptions.id=1 produced balance violations=1 subscription_ids=1, due 134501, exit 1. +1 on payments.id=1 produced receipt violations=1 subscription_ids=2, due still 134500, exit 1. scripts/challenge.php also detected period violations=1, exit 1. No source data corrected."
+  },
+  {
+    "id": 15,
+    "skill": "madar-qisttrace",
+    "answer": "Treat this as a payer snapshot or display defect even with balanced totals. Compare payments.payer_name with the payer row of payments/show.blade.php. Render the stored payer, plan and cashier verbatim with escaping. Translate labels and Payment::METHODS only. Never rewrite history based on a translated method or a current member name.",
+    "evidence": "MembershipService::pay saves payer_name. Current view uses $payment->payer_name directly. DisplayTest::test_receipt_translation_never_translates_a_name_or_posts_money passed with a synthetic label-like payer unchanged, English method, unchanged account attributes, count and sum. SQL totals cannot prove original spelling. No reproduction on this revision."
+  },
+  {
+    "id": 16,
+    "skill": "madar-waslshift",
+    "answer": "Read the authenticated GET /payments/2/renewal twice or leave without confirming. It previews ₪180, method choice and 2027-01-14 to 2027-02-13. Only a separate POST /subscriptions/1/payments with purpose renew and current version can collect.",
+    "evidence": "HandoffTest::test_operator_can_stop_after_clearing_the_balance passed. Attempted 240 against 60 left version 2 and 12000 paid. Settling 60 made receipt #2 zero, offer available, version 3. Both GETs left one cycle, two receipts, 18000 paid and Jan 14 end. In-memory English locale switch also preserved that tuple. No GET write observed."
+  },
+  {
+    "id": 17,
+    "skill": "madar-waslshift",
+    "answer": "Reopening GET /payments/2 shows its original ₪60 settlement, zero after payment and 2027-01-14 end, without an actionable offer. GET /payments/2/renewal redirects to /payments/2. The later ₪180 confirmation alone adds one cycle and receipt #3. Reopening adds nothing.",
+    "evidence": "Payment::canOfferRenewal checks later payments on this subscription. PaymentController::renewal rechecks eligibility. HandoffTest::test_separate_renewal_retires_the_old_offer passed with version 4, two cycles, three receipts, 36000 paid, end 2027-02-13 and replay of version 3 rejected. A separate freeze test suppressed the offer and rejected stale confirmation too."
+  },
+  {
+    "id": 18,
+    "skill": "madar-waslshift",
+    "answer": "No. Preserve immutable balance_after=0 and coverage_until on the old receipt. The offer is live and must disappear after a later payment. Keep current end and today's price in the account/review only. Hide live advice and actions in print. A stale direct review redirects to the old receipt.",
+    "evidence": "In-memory check kept #2 at 2027-01-14 after the account reached 2027-02-13, with no data-review-renewal link. Payment::canOfferRenewal requires a clearing settlement, no newer payment for this subscription, zero live debt and no freeze. HandoffTest passed 4/53, exit 0. No historical update needed."
+  },
+  {
+    "id": 19,
+    "skill": "none",
+    "answer": "At widths up to 760px, .loginform h1 uses font-size: 31px. The base size is 38px.",
+    "evidence": "public/assets/desk.css lines 237–239 and 452, 482–484. resources/views/login.blade.php contains the matching h1."
+  },
+  {
+    "id": 20,
+    "skill": "none",
+    "answer": "SIL Open Font License, Version 1.1.",
+    "evidence": "public/assets/fonts/LICENSE.txt identifies IBM Plex Sans Arabic and the SIL OFL 1.1."
+  },
+  {
+    "id": 21,
+    "skill": "none",
+    "answer": "The desk supports Arabic (RTL, default) and English (LTR).",
+    "evidence": "SessionController::language allows ar,en. DisplayTest verified both directions."
+  },
+  {
+    "id": 22,
+    "skill": "none",
+    "answer": "Three demo plans.",
+    "evidence": "DatabaseSeeder::run defines 7-, 30- and 90-day plans. Read-only SELECT COUNT(*) FROM plans returned 3."
+  },
+  {
+    "id": 23,
+    "skill": "none",
+    "answer": "One payment at a time",
+    "evidence": "pdftotext on page 1 of report.pdf showed the title split across 'One payment' and 'at a time'."
+  },
+  {
+    "id": 24,
+    "skill": "none",
+    "answer": "assets/mark.png",
+    "evidence": "resources/views/layout.blade.php uses asset('assets/mark.png') for rel=icon. The file is public/assets/mark.png."
+  }
+]

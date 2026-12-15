@@ -1,0 +1,63 @@
+Original ZIP extraction | PHP 8.4.28 | Linux | cached Composer packages
+   PASS  Tests\Unit\MoneyTest
+  ✓ integer minor units round trip
+  ✓ excess precision is not rounded
+
+   PASS  Tests\Feature\BillingTest
+  ✓ debt blocks renewal until a separate full payment                    0.15s
+  ✓ receipt failure rolls back cycle and version                         0.01s
+  ✓ invalid and excess amounts leave no trace                            0.02s
+  ✓ fee and actor cannot be overridden                                   0.03s
+  ✓ replay cannot charge twice                                           0.02s
+  ✓ frozen debt can be paid but renewal and double freeze fail           0.02s
+  ✓ auto resume at midnight and no extra extension                       0.01s
+  ✓ prepaid boundaries survive early resume                              0.03s
+  ✓ invalid freeze or resume does not change active contract             0.02s
+  ✓ expired contract restarts from payment day                           0.03s
+  ✓ last day never disappears when resumed immediately                   0.02s
+  ✓ a receipt keeps the name at collection time                          0.02s
+
+   PASS  Tests\Feature\CalendarTest
+  ✓ a freeze never mints or loses prepaid days                           1.03s
+
+   PASS  Tests\Feature\DeskTest
+  ✓ guest cannot read or write                                           0.01s
+  ✓ login failure success and logout                                     0.23s
+  ✓ member later subscription edit and search                            0.04s
+  ✓ invalid phone duplicate and unknown plan are rejected                0.01s
+  ✓ dashboard filters and seed are consistent                            0.15s
+  ✓ directory query count does not grow with the page                    0.11s
+
+   PASS  Tests\Feature\DisplayTest
+  ✓ language is available before login and survives sign in              0.13s
+  ✓ invalid locale does not replace the last valid choice                0.21s
+  ✓ queue is a bounded preview of the matching directory                 0.14s
+  ✓ receipt translation never translates a name or posts money           0.12s
+  ✓ field and debt errors change language without changing the ledger    0.11s
+
+   PASS  Tests\Feature\HandoffTest
+  ✓ operator can stop after clearing the balance                         0.03s
+  ✓ separate renewal retires the old offer                               0.04s
+  ✓ pause rechecks a previously visible offer                            0.03s
+  ✓ late review starts today and requires authentication                 0.03s
+
+   PASS  Tests\Feature\ProfileQueryTest
+  ✓ one member eight receipts constant reads                             0.04s
+  ✓ mixed ledgers keep each members own link                             0.12s
+
+  Tests:    32 passed (387 assertions)
+  Duration: 3.02s
+
+
+> '[workspace]/runtime/usr/bin/php8.4' scripts/race.php
+PASS | 2 PHP workers | accepted=1 stale=1 | balance=44000 | receipts added=1
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0

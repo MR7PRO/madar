@@ -1,0 +1,8 @@
+PASS  Tests\Feature\HandoffTest
+  ✓ operator can stop after clearing the balance                         0.31s
+  ✓ separate renewal retires the old offer                               0.05s
+  ✓ pause rechecks a previously visible offer                            0.04s
+  ✓ late review starts today and requires authentication                 0.02s
+
+  Tests:    4 passed (53 assertions)
+  Duration: 0.48s

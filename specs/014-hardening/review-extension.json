@@ -1,0 +1,9 @@
+{
+  "initial_contract": "281014cf9e2ecb298bed95f54f1ee420384b0bc3",
+  "additions": {
+    "app/Http/Controllers/DashboardController.php": "R17 U3 · falakclock observed mismatched count and preview across midnight. Pass one date to all read predicates.",
+    "resources/views/dashboard.blade.php": "R17 U3 · render the same month as the dashboard aggregate and keep chart tips inside the viewport.",
+    "resources/views/members/form.blade.php": "R19 U6 · miftahdesk observed a browser-only English error during Arabic input. Connect a translated phone hint."
+  },
+  "authority": "Technical UI and date corrections requested in items 07 and 13. No new commercial, schema or dependency decision. Require a reviewer recheck before sealing."
+}

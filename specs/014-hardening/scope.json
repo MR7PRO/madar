@@ -1,0 +1,9 @@
+{
+  "feature":"014",
+  "allowed":[
+    "start.php","START-MADAR.cmd","phpunit.xml","tests/TestCase.php","tests/Feature/HardeningTest.php","tests/Feature/AccessTest.php","tests/Feature/BoundaryTest.php","tests/bootstrap.php",
+    "app/Services/MembershipService.php","app/Models/Subscription.php","app/Http/Requests/PaymentRequest.php","app/Http/Controllers/PaymentController.php","app/Http/Controllers/MemberController.php","app/Http/Controllers/SessionController.php","app/Providers/AppServiceProvider.php","routes/console.php",
+    "resources/views/payments/renewal.blade.php","resources/views/members/show.blade.php","resources/views/components/messages.blade.php","resources/views/layout.blade.php","resources/views/login.blade.php","public/assets/desk.css","public/assets/app.js","lang/en.json","lang/ar/validation.php",
+    "scripts/",".agents/skills/",".github/workflows/",".gitattributes","docs/","plans/","README.md","AGENTS.md","CLAUDE.md","report.pdf","specs/014-hardening/"
+  ]
+}

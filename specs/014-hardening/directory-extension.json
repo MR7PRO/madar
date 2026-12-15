@@ -1,0 +1,7 @@
+{
+  "requirement": "R17 / U3 / AC09",
+  "reviewer": "madar_falakclock",
+  "observation": "An in-flight date change after the member query returns a frozen result labelled active.",
+  "additions": {"resources/views/members/index.blade.php": "Read the same date for the existing status chip and filtered query. No new filter or state."},
+  "limit": "Presentation only. Retain both earlier scope records. Require independent reproduction before accepting."
+}

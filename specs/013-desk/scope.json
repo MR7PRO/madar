@@ -1,0 +1,1 @@
+{"feature":"013","allowed":["app/Http/Controllers/","app/Http/Requests/","app/Http/Middleware/","app/Services/MembershipService.php","bootstrap/app.php","routes/web.php","lang/","public/assets/","resources/views/","tests/Feature/DisplayTest.php","scripts/browser_smoke.py"]}

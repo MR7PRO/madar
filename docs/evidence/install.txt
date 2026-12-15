@@ -1,0 +1,26 @@
+INSTALL INCIDENT / LOCAL REPRODUCTION
+Observed on Windows, original submission (user-provided console, personal directories omitted)
+  Package operations: 112 installs
+  laravel/pint v1.30.7
+  vendor/composer/tmp-*.zip: Failed to open stream: Permission denied
+  Subsequent Artisan call: vendor/autoload.php missing
+
+Independent Linux reproduction on the original extraction
+  Setup: empty vendor/composer directory without write permission, cached dependencies
+  Composer exit 1, Filesystem.php copy to vendor/composer/tmp-*.zip: Permission denied
+  The Windows log failed during a download. This fixture failed on a cached copy.
+
+Revised entry point, same nonwritable staging condition
+  STOP | Cannot create a temporary ZIP in vendor/composer. Choose a new writable user directory. Keep the old project intact.
+  exit=13
+Separate direct setup attempt before installation
+  STOP | No Composer autoloader. Run php start.php --prepare first.
+  exit=14
+
+Linux trial with clean extracts and a populated Composer cache
+  PHP 8.4.28, initial --prepare: 74 installs
+  Repeated --prepare: nothing to migrate
+  Subsequent --test: 32 additional installs
+  PHP 8.2.32, initial --test: 106 installs
+  No change to retained package versions. Details in dependency-delta.txt.
+  No inference about local Windows ACLs, protection software or network performance.

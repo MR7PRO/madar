@@ -1,0 +1,17 @@
+profile SQL | one=11 eight=32
+
+   FAIL  Tests\Feature\ProfileQueryTest
+  ⨯ one member eight receipts constant reads                             0.44s
+  ✓ mixed ledgers keep each members own link                             0.24s
+  ────────────────────────────────────────────────────────────────────────────
+   FAILED  Tests\Feature\ProfileQueryTest > one member eight receipts consta…
+  Failed asserting that 32 is equal to 11 or is less than 11.
+
+profile SQL | one=8 eight=8
+
+   PASS  Tests\Feature\ProfileQueryTest
+  ✓ one member eight receipts constant reads                             0.25s
+  ✓ mixed ledgers keep each members own link                             0.15s
+
+  Tests:    2 passed (20 assertions)
+  Duration: 0.43s
