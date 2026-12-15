@@ -36,8 +36,8 @@ jobs:
         run: |
           python3 -m pip install playwright==1.66.0
           python3 -m playwright install --with-deps chromium
-          python3 - <<'PY'
-          import sys
+          cat > "$RUNNER_TEMP/live.py" <<'PY'
+          import os,sys
           sys.path.insert(0,'scripts')
           import browser_smoke as smoke
           from playwright.sync_api import Locator
@@ -46,29 +46,72 @@ jobs:
           def probe(self,expr,*args,**kwargs):
               if 'parseFloat(tip.right)' in expr:
                   expr="""el=>{
-                    const t=getComputedStyle(el,'::after'),r=el.getBoundingClientRect(), b=getComputedStyle(el)
-                    console.log('MEASURE '+JSON.stringify({active:document.activeElement===el, width:innerWidth,anchor:[r.left,r.right],border:b.borderRightWidth,content:t.content,left:t.left,right:t.right,w:t.width,transform:t.transform,pad:[t.paddingLeft,t.paddingRight],box:t.boxSizing,fonts:document.fonts.status,dir:document.documentElement.dir}));
-                    return ("""+expr+""")(el)
+                    const ok=("""+expr+""")(el)
+                    const t=getComputedStyle(el,'::after'),r=el.getBoundingClientRect()
+                    console.log('MEASURE '+JSON.stringify({ok,events:window.events,active:document.activeElement.id||document.activeElement.className, width:innerWidth,anchor:r.right,content:t.content,right:t.right,w:t.width,inert:document.querySelector('#side').inert}));
+                    return ok
                   }"""
               return evaluate(self,expr,*args,**kwargs)
           def walk(page,url,output):
-              print("BROWSER",page.context.browser.version,flush=True)
+              print("BROWSER",page.context.browser.version,os.getenv('CHROME_BIN','bundled'),flush=True)
               page.on("console",lambda m: print(m.text,flush=True) if m.text.startswith("MEASURE ") else None)
+              page.add_init_script("""window.events=[];document.addEventListener('focusin',e=>events.push('focus:'+(e.target.id||e.target.className)));matchMedia('(max-width:1000px)').addEventListener('change',e=>events.push('narrow:'+e.matches))""")
               try:
                   original(page,url,output)
               except AssertionError:
-                  c=page.context.new_cdp_session(page)
-                  c.send('DOM.enable')
-                  root=c.send('DOM.getDocument')['root']['nodeId']
-                  node=c.send('DOM.querySelectorAll',{'nodeId':root,'selector':'.chart .dot'})['nodeIds'][-1]
-                  after=c.send('DOM.describeNode',{'nodeId':node})['node'].get('pseudoElements',[])
-                  for it in after:
-                      print('BOXMODEL',it['pseudoType'],c.send('DOM.getBoxModel',{'backendNodeId':it['backendNodeId']})['model']['border'],flush=True)
-                  for _ in range(2):
-                      print('SAMPLE',page.locator('.dot').last.evaluate("""el=>{let t=getComputedStyle(el,'::after');return [t.content,t.width,t.right,el.getBoundingClientRect().right,document.fonts.status]}"""),flush=True)
-                      page.evaluate("document.fonts.ready")
+                  print("SAMPLE",page.evaluate("()=>[events,document.activeElement.id]"),flush=True)
                   raise
           Locator.evaluate=probe
           smoke.exercise=walk
           smoke.main()
+          PY
+          cat > "$RUNNER_TEMP/cycle.py" <<'PY'
+          import os,sys
+          sys.path.insert(0,'scripts')
+          import browser_smoke as smoke
+          def walk(page,url,output):
+              print('BROWSER',page.context.browser.version,os.getenv('CHROME_BIN','bundled'),flush=True)
+              page.goto(url+'/login')
+              page.fill('[name=email]', 'admin@madar.test')
+              page.fill('[name=password]', 'Madar!684')
+              page.click('button.primary')
+              page.wait_for_selector('.stats')
+              page.select_option('[name=range]', '7')
+              page.wait_for_url('**/?range=7')
+              dots=page.locator('.dot')
+              assert dots.count()==7
+              page.evaluate("""()=>{window.trail=[];document.addEventListener('focusin',e=>trail.push('focus:'+(e.target.id||e.target.className)));matchMedia('(max-width:1000px)').addEventListener('change',e=>trail.push('narrow:'+e.matches))}""")
+              fails=0
+              for attempt in range(32):
+                  page.evaluate("trail.length=0")
+                  if attempt >= 8: page.evaluate("ms=>new Promise(done=>requestAnimationFrame(()=>setTimeout(done,ms)))",attempt%16)
+                  page.set_viewport_size({'width':320,'height':844})
+                  dots.last.focus()
+                  result=dots.last.evaluate("""el=>{
+                      const tip=getComputedStyle(el,"::after"),r=el.getBoundingClientRect();
+                      const ok=tip.content!=="none" && r.right-parseFloat(tip.right)<=innerWidth &&
+                          r.right-parseFloat(tip.right)-parseFloat(tip.width)>=0;
+                      return {ok,trail,active:document.activeElement.id||document.activeElement.className,content:tip.content,width:tip.width,right:tip.right,inert:document.querySelector('#side').inert}
+                  }""")
+                  page.wait_for_function("document.querySelector('#side').inert")
+                  settled=page.evaluate("()=>[trail,document.activeElement.id||document.activeElement.className]")
+                  print('SAMPLE',attempt,result,settled,flush=True)
+                  if not result['ok']: fails+=1
+                  page.set_viewport_size({'width':1440,'height':960})
+                  page.wait_for_function("!document.querySelector('#side').inert")
+              print("MEASURE failures",fails,"of 32",flush=True)
+              assert fails==0, fails
+          smoke.exercise=walk
+          smoke.main()
+          PY
+          python3 - <<'PY'
+          import os,subprocess
+          codes=[]
+          for browser in ['runner','playwright']:
+              env=os.environ.copy()
+              if browser=='playwright': env.pop('CHROME_BIN',None)
+              for f in ["live","cycle"]:
+                  codes.append(subprocess.run(['python3',os.environ['RUNNER_TEMP']+'/'+f+'.py'],env=env).returncode)
+          print('MEASURE probe exits',codes)
+          assert all(code==0 for code in codes),codes
           PY
