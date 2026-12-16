@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 20dd4f8268ee5363ed2e868e4d389f2030067c6d
+          ref: d848b6faa11755d512896280194556b7c7628e7e
           fetch-depth: 0
           persist-credentials: false
       - name: Check against the target branch before invoking candidate code
@@ -36,36 +36,7 @@ jobs:
         run: |
           python3 -m pip install playwright==1.66.0
           python3 -m playwright install --with-deps chromium
-          cat > "$RUNNER_TEMP/live.py" <<'PY'
-          import os,sys
-          sys.path.insert(0,'scripts')
-          import browser_smoke as smoke
-          from playwright.sync_api import Locator
-          original=smoke.exercise
-          evaluate=Locator.evaluate
-          def probe(self,expr,*args,**kwargs):
-              if 'parseFloat(tip.right)' in expr:
-                  expr="""el=>{
-                    const ok=("""+expr+""")(el)
-                    const t=getComputedStyle(el,'::after'),r=el.getBoundingClientRect()
-                    console.log('MEASURE '+JSON.stringify({ok,events:window.events,active:document.activeElement.id||document.activeElement.className, width:innerWidth,anchor:r.right,content:t.content,right:t.right,w:t.width,inert:document.querySelector('#side').inert}));
-                    return ok
-                  }"""
-              return evaluate(self,expr,*args,**kwargs)
-          def walk(page,url,output):
-              print("BROWSER",page.context.browser.version,os.getenv('CHROME_BIN','bundled'),flush=True)
-              page.on("console",lambda m: print(m.text,flush=True) if m.text.startswith("MEASURE ") else None)
-              page.add_init_script("""window.events=[];document.addEventListener('focusin',e=>events.push('focus:'+(e.target.id||e.target.className)));matchMedia('(max-width:1000px)').addEventListener('change',e=>events.push('narrow:'+e.matches))""")
-              try:
-                  original(page,url,output)
-              except AssertionError:
-                  print("SAMPLE",page.evaluate("()=>[events,document.activeElement.id]"),flush=True)
-                  raise
-          Locator.evaluate=probe
-          smoke.exercise=walk
-          smoke.main()
-          PY
-          cat > "$RUNNER_TEMP/cycle.py" <<'PY'
+          cat > "$RUNNER_TEMP/repeat.py" <<'PY'
           import os,sys
           sys.path.insert(0,'scripts')
           import browser_smoke as smoke
@@ -104,14 +75,7 @@ jobs:
           smoke.exercise=walk
           smoke.main()
           PY
-          python3 - <<'PY'
-          import os,subprocess
-          codes=[]
-          for browser in ['runner','playwright']:
-              env=os.environ.copy()
-              if browser=='playwright': env.pop('CHROME_BIN',None)
-              for f in ["live","cycle"]:
-                  codes.append(subprocess.run(['python3',os.environ['RUNNER_TEMP']+'/'+f+'.py'],env=env).returncode)
-          print('MEASURE probe exits',codes)
-          assert all(code==0 for code in codes),codes
-          PY
+          python3 scripts/browser_smoke.py
+          python3 "$RUNNER_TEMP/repeat.py"
+          env -u CHROME_BIN python3 scripts/browser_smoke.py
+          env -u CHROME_BIN python3 "$RUNNER_TEMP/repeat.py"

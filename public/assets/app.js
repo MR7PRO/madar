@@ -3,13 +3,14 @@ const menu = one("#toggle");
 const side = one("#side");
 const narrow = matchMedia("(max-width: 1000px)");
 function toggleMenu(open) {
+    const restoreFocus = document.body.classList.contains("open") || side?.contains(document.activeElement);
     document.body.classList.toggle("open", open);
     menu?.setAttribute("aria-expanded", String(open));
     if (!side) return;
     side.inert = narrow.matches && !open;
     one(".shell").inert = open;
     if (open) side.querySelector("a").focus();
-    else if (narrow.matches) menu.focus({ preventScroll: true });
+    else if (narrow.matches && restoreFocus) menu.focus({ preventScroll: true });
 }
 if (side) side.inert = narrow.matches;
 narrow.addEventListener("change", () => toggleMenu(false));

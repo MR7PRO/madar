@@ -15,3 +15,7 @@ The owner requested independent review, measurable procedures, stronger assuranc
 |R20|As a reviewer I need to catch changes hidden in permitted files.|A trusted reference must detect removed assertions, rule drift, tampered scope, undeclared paths, schema and dependency changes including renames.|
 |R21|As a course reviewer I need auditable delegation and procedure outcomes.|Run four independent reviews, compare prompt responses using the same tasks and grade six irrelevant controls. Preserve first attempts and corrections.|
 |R22|As an evaluator I need reproducible delivery.|Run the local gates, inspect the exact ZIP and retest from extraction. Report OS, tooling and any outstanding platform or remote checks.|
+
+## R19 · Chart focus at the mobile breakpoint
+
+On the seven-day dashboard, focus the last chart point at desktop width and narrow to 320 × 844. Once the sidebar becomes inert, that point must still own focus. Focusing it directly on mobile must also show its generated label within both horizontal edges. A closed sidebar must not move focus from the desk. Closing a real drawer, or hiding a sidebar that held focus, must still return focus to its toggle. Preserve the other 014 requirements and the original test assertions. See the [focused review](../../docs/evidence/hardening/tooltip-014.md).

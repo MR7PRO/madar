@@ -38,7 +38,12 @@ def exercise(page, url, output):
     page.select_option("[name=range]", "7")
     page.wait_for_url("**/?range=7")
     assert page.locator(".dot").count() == 7
+    # A breakpoint change must not move focus from the chart to a closed drawer.
+    last_point = page.locator(".dot").last
+    last_point.focus()
     page.set_viewport_size({"width":320,"height":844})
+    page.locator("#side[inert]").wait_for(state="attached")
+    assert last_point.evaluate("el=>document.activeElement===el"), "chart focus lost on resize"
     page.locator(".dot").last.focus()
     assert page.locator(".dot").last.evaluate("""el=>{
         const tip=getComputedStyle(el,"::after"), r=el.getBoundingClientRect();
@@ -171,6 +176,7 @@ def exercise(page, url, output):
     assert page.locator("html").get_attribute("data-theme") != "dark"
     print("PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light")
     assert charges==["POST"]*3, charges
+    print("PASS chart focus across 1440 to 320 / Chromium", page.context.browser.version)
     print("PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges")
     assert not errors, errors
     print("PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout")
