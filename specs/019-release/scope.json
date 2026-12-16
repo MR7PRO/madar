@@ -1,0 +1,12 @@
+{
+  "feature": "019",
+  "allowed": [
+    "specs/014-hardening/seal.json",
+    ".gitattributes",
+    ".github/workflows/madar.yml",
+    "scripts/package.py",
+    "specs/019-release/spec.md",
+    "specs/019-release/plan.md",
+    "specs/019-release/scope.json"
+  ]
+}

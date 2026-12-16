@@ -1,0 +1,11 @@
+{
+  "feature": "017",
+  "allowed": [
+    "resources/views/components/preferences.blade.php",
+    "lang/en.json",
+    "scripts/interaction.py",
+    "specs/017-access/spec.md",
+    "specs/017-access/plan.md",
+    "specs/017-access/scope.json"
+  ]
+}

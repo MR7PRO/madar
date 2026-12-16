@@ -187,3 +187,14 @@ T75 covers native use. T76 remains open for physical printing. For an independen
 The original implementation plan excluded dependency changes. On 16 December 2026 the owner authorized a narrow R22 exception after the first post-fix push hit 25 security advisories across six packages. Only those six Symfony records moved from 7.4.26 to 7.4.27. The original path policy and seal rejected the lock change before independent review. [Release evidence](../docs/evidence/hardening/tooltip-runs.txt) records the subsequent audit.
 
 T83 and T87 closed after the [focus regression and independent recheck](../docs/evidence/hardening/tooltip-014.md). Reopen T83 if a breakpoint steals desk focus, a tooltip clips or closing an open drawer no longer returns focus. T76 requires a physical printer. Reopen T79 if another endpoint can renew without the service, T81 if the storage engine changes and T84 if the trusted comparison source changes.
+
+## Unified successor · 016–019
+
+The preceding ledger records historical work. [Current results](../docs/unified.md) carry observations, corrections, release boundaries and evidence. The academic 014 and 015 archives are unchanged.
+
+|ID|Acceptance and work|Checkpoint|
+|---|---|---|
+|U016a/b|Restore orbital desk and stable targets. Verify pointer, touch, history and native dialog.|Recovered 015 baseline and scope.|
+|U017a/b|Respect device reduction, test bilingual controls and compare performance.|Awaiting restored tree checks.|
+|U018a/b|Reconcile academic traceability, presentation, rights, report and media.|Reconstruction in progress.|
+|U019a/b|Independent reference, gates, clean extraction, remote verification and asset comparison.|Gated on checked local bytes.|

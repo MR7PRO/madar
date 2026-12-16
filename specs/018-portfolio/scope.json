@@ -1,0 +1,17 @@
+{
+  "feature": "018",
+  "allowed": [
+    "README.md",
+    "README.ar.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "plans/tasks.md",
+    "report.pdf",
+    "docs/",
+    "specs/018-portfolio/spec.md",
+    "specs/018-portfolio/plan.md",
+    "specs/018-portfolio/scope.json"
+  ]
+}
