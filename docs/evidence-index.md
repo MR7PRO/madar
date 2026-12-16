@@ -1,5 +1,7 @@
 # Evidence directory
 
+**[Unified successor · 016–019](unified.md)** — The new records include raw lab measurements, sanitized test output and a scope decision.
+
 [Current run](verification.md) · [Scope review](assurance.md) · [Requirement map](traceability.md)
 
 The hardening folder contains the initial extraction, review notes, prompts, raw answers and local measurements. The first implementation run used a 192-path seal. The later files latest82 and latest84 record the 194-path check and the isolated browser replay. Evidence directly under evidence predates revision 014. The definitive archive digest and post-binding observations are external.

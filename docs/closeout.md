@@ -1,5 +1,7 @@
 # Engineering findings · release 014
 
+**[Unified successor · 016–019](unified.md)** — The register below is preserved for 014. Current checks and remaining external gates are tracked separately.
+
 The numbered rows are observations. Several requested areas produced more than one finding. [The matrix](traceability.md) maps requirements, while [the verification log](verification.md) separates the tested implementation from the final packaging pass. The external Release-Verification.md contains the submitted digest and extracted-run results. Evidence names in this table are relative to docs/evidence/hardening unless linked elsewhere.
 
 |#|Problem|Cause|Changed files or records|Implemented response|Check|Result|Evidence|Status|Residual risk|

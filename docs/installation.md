@@ -1,5 +1,7 @@
 # Installation and recovery
 
+**[Unified successor · 016–019](unified.md)** — The native Windows observations below belong to 014. Use a new extraction for this release. The installer, lock and CMD file are unchanged. Never copy a live database into a verification folder.
+
 ## Known runtime
 
 MADAR uses the checked-in Laravel 12 lock and requires PHP 8.2 or later. A native [Windows launch](evidence/hardening/windows-014.md) succeeded on XAMPP PHP 8.2.12 with Composer 2.10.3. The console identified `C:\xampp\php\php.exe` and `C:\xampp\php\php.ini`. The preflight passed, the current schema required no migrations, seeding ran and Artisan served `http://127.0.0.1:8000`. The owner reached the desk in the browser.

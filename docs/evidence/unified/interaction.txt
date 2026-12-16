@@ -1,0 +1,4 @@
+PASS choice, device priority, print, invalid form, edge press, arrows, pointer exit, rapid theme, history
+PASS touch ar 320 390 768 1024 1440
+PASS touch en 320 390 768 1024 1440
+PASS unavailable APIs, blocked storage, no console or script errors

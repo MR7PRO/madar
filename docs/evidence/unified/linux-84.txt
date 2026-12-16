@@ -1,0 +1,45 @@
+Clean checkout 65cdde4. Selected gate output before evidence binding. Local paths omitted.
+./composer.json is valid
+No security vulnerability advisories found.
+PASS syntax 80
+PASS | 218 sealed paths | no runtime, test, policy or schema drift
+PASS unchanged exit 0 PASS
+PASS debt threshold exit 1 M app/
+PASS weaken assertion exit 1 M tests/
+PASS delete test exit 1 D tests/
+PASS rename exit 1 R100 app/
+PASS dependency exit 1 M composer.lock
+PASS migration exit 1 A database/
+PASS untracked exit 1 ? untracked.php
+PASS scope expansion exit 1 M specs/
+PASS self approval exit 1 M specs/
+PASS discovery 32 retained of 44
+> php vendor/bin/phpunit
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.4.28
+OK (44 tests, 457 assertions)
+> php scripts/race.php
+PASS | 2 PHP workers | settle=accepted settle=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-27
+PASS | 2 PHP workers | renew=stale renew=accepted | balance=0 version=3 receipts=2 paid=36000 cycles=2 end=2027-01-20
+PASS | 2 PHP workers | open=accepted open=duplicate | balance=18000 version=1 receipts=0 paid=0 cycles=1 end=2027-01-15
+PASS | 2 PHP workers | settle=accepted renew=stale | balance=44000 version=2 receipts=1 paid=1000 cycles=1 end=2027-01-27
+PASS | 2 PHP workers | renew=stale freeze=accepted | balance=0 version=3 receipts=1 paid=18000 cycles=1 end=2026-12-28
+PASS | 2 PHP workers | freeze=already-frozen resume=accepted | balance=0 version=4 receipts=1 paid=18000 cycles=1 end=2026-12-22
+> php scripts/challenge.php
+PASS | exit=0 | 922000 / 787500 / 134500
+PASS | exit=1 | balance violations=1
+PASS | exit=1 | period violations=1
+PASS | exit=1 | receipt violations=1
+PASS | exit=1 | prior_debt violations=1
+PASS | exit=1 | integer violations=1
+PASS | exit=1 | foreign_key violations=1
+PASS | exit=1 | global violations=1
+PASS | exit=0 | paths=11 outside=0
+PASS | exit=1 | outside=1
+PASS | exit=2 | empty evidence rejected
+PASS | exit=0 | failures=0
+PASS | exit=1 | placeholder mismatch=:fee
+PASS | exit=0 | outside=0
+> php .agents/skills/madar-miratalign/scripts/catalog.php
+catalog=184 literals=180 failures=0
+PASS | 390 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data

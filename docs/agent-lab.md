@@ -1,5 +1,7 @@
 # Running a cross-check on Madar
 
+**[Unified successor · 016–019](unified.md)** — The historical lab below remains intact. The four current assignments, procedures and limits are listed in the successor record.
+
 ## Executed assignments · 014
 
 The coordinator supplied each named reviewer with its TOML role, an isolated copy of the starting application and an instruction to report independently. Separate contexts did not inherit the implementation conversation. The profiles were read by the assigned workers, without relying on a native profile loader. Application files were made nonwritable in the review copies. Reviewers could write temporary fixtures and their own evidence. All workers shared the host user, so this was a procedural boundary with filesystem permissions, without per-worker OS accounts or a separate kernel. Reports omit live operator data. The coordinator and a separate implementation helper changed source. The helper had already completed the unaided trial before being assigned only the contention and SQL scripts. No named reviewer wrote those fixes.
