@@ -36,3 +36,8 @@ jobs:
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
           python3 scripts/browser_smoke.py
+          python3 -B scripts/interaction.py
+      - name: Check the reproducible submission archive
+        run: |
+          python3 scripts/package.py "$RUNNER_TEMP/120221684.zip"
+          php scripts/check-archive.php "$RUNNER_TEMP/120221684.zip"
