@@ -55,6 +55,7 @@ const label = eye?.getAttribute("aria-label");
 eye?.addEventListener("click", () => {
     const p = one("#password");
     p.type = p.type === "password" ? "text" : "password";
+    eye.setAttribute("aria-pressed", String(p.type === "text"));
     eye.setAttribute(
         "aria-label",
         p.type === "password" ? label : eye.dataset.hide,
@@ -88,3 +89,122 @@ if (phone) {
     phone.addEventListener("invalid", updatePhone);
 }
 one('.notice[role="alert"]')?.focus();
+
+// A shared device can always request less motion than the saved setting.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const fine = matchMedia("(hover: hover) and (pointer: fine)");
+const printing = matchMedia("print");
+const preference = one("#motion");
+const effects = new Map();
+const canMove = () => !document.hidden && !printing.matches &&
+    !reduced.matches && root.dataset.motion !== "reduce";
+
+function syncMotion() {
+    preference.value = root.dataset.motion || "system";
+    one("#motion-limit").hidden = !reduced.matches;
+    if (reduced.matches) preference.setAttribute("aria-describedby", "motion-limit");
+    else preference.removeAttribute("aria-describedby");
+    if (!canMove()) {
+        stopLight();
+        for (const effect of effects.values()) effect.cancel();
+    }
+}
+preference.addEventListener("change", () => {
+    root.dataset.motion = preference.value;
+    syncMotion();
+    try { localStorage.setItem("madar.motion", preference.value); } catch {}
+});
+preference.closest("label").hidden = false;
+
+// Only a disposable paint layer moves. Keep the clicked edge under the pointer.
+function pulse(host, event, kind) {
+    if (!canMove() || !Element.prototype.animate) return;
+    const box = host.getBoundingClientRect();
+    const wave = document.createElement("span");
+    wave.className = kind;
+    wave.setAttribute("aria-hidden", "true");
+    const themePulse = kind === "dawn";
+    const x = event.detail || event.pointerType ? event.clientX : box.left + box.width / 2;
+    const y = event.detail || event.pointerType ? event.clientY : box.top + box.height / 2;
+    wave.style.left = (themePulse ? x : x - box.left) + "px";
+    wave.style.top = (themePulse ? y : y - box.top) + "px";
+    effects.get(host)?.cancel();
+    (themePulse ? document.body : host).append(wave);
+    const effect = wave.animate([
+        { opacity: .27, transform: "translate(-50%,-50%) scale(.06)" },
+        { opacity: 0, transform: "translate(-50%,-50%) scale(1)" }
+    ], { duration: themePulse ? 420 : 300, easing: "cubic-bezier(.2,.65,.3,1)" });
+    effects.set(host, effect);
+    effect.onfinish = effect.oncancel = () => {
+        wave.remove();
+        if (effects.get(host) === effect) effects.delete(host);
+    };
+}
+document.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const host = event.target.closest("nav a, .queues a, .topsearch, .btn:not(:disabled), button.plain:not(:disabled)");
+    if (host && host !== theme) pulse(host, event, "glint");
+}, { passive: true });
+document.addEventListener("pointercancel", () => {
+    for (const effect of effects.values()) effect.cancel();
+});
+theme.addEventListener("click", event => pulse(theme, event, "dawn"));
+
+// Only illustrated regions and metric tiles track a pointer. One pending frame.
+let lit, frame;
+function stopLight() {
+    cancelAnimationFrame(frame);
+    lit?.classList.remove("lit");
+    lit = null;
+}
+for (const surface of document.querySelectorAll(".cover, .income, .balances a")) {
+    surface.addEventListener("pointermove", event => {
+        if (event.pointerType === "touch" || !fine.matches || !canMove()) return;
+        lit = surface;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+            const box = surface.getBoundingClientRect();
+            const x = event.clientX - box.left, y = event.clientY - box.top;
+            surface.style.setProperty("--light-x", x + "px");
+            surface.style.setProperty("--light-y", y + "px");
+            surface.style.setProperty("--tilt", (x / box.width - .5) * 8 + "deg");
+            surface.classList.add("lit");
+        });
+    }, { passive: true });
+    for (const type of ["pointerleave", "pointercancel"]) surface.addEventListener(type, stopLight);
+}
+for (const query of [reduced, printing]) query.addEventListener("change", syncMotion);
+fine.addEventListener("change", stopLight);
+document.addEventListener("visibilitychange", syncMotion);
+window.addEventListener("pagehide", stopLight);
+window.addEventListener("pageshow", syncMotion);
+syncMotion();
+
+// Native document navigation. Move only the active rail from the previous row.
+const current = one("nav a[aria-current]");
+if (current && document.referrer && canMove() && !narrow.matches) {
+    const from = new URL(document.referrer);
+    const prior = [...document.querySelectorAll("nav a")].find(link =>
+        link.origin === from.origin && link.pathname === from.pathname);
+    if (prior && prior !== current) {
+        current.style.setProperty("--prior", prior.offsetTop - current.offsetTop + "px");
+        current.classList.add("arriving");
+    }
+}
+finder?.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const choices = [...finder.querySelectorAll("input, .duo button, a")];
+    const i = choices.indexOf(event.target);
+    if (i < 0 || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+    event.preventDefault();
+    choices[(i + (event.key === "ArrowDown" ? 1 : -1) + choices.length) % choices.length].focus();
+});
+const lower = one(".charts + .card h2");
+if (lower && "IntersectionObserver" in window && canMove()) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        if (canMove()) lower.classList.add("in-view");
+        observer.disconnect();
+    });
+    observer.observe(lower);
+}

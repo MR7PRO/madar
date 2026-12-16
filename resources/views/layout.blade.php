@@ -8,6 +8,8 @@
     <script>
         try {
             if (localStorage.getItem('madar.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+            const motion = localStorage.getItem('madar.motion');
+            if (motion === 'reduce' || motion === 'full') document.documentElement.dataset.motion = motion;
         } catch {}
     </script>
     <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
@@ -26,6 +28,7 @@
                     </a>
                 @endforeach
             </nav>
+            <x-preferences motion />
             <div class="sidefooter">
                 <span class="avatar">{{ mb_substr(auth()->user()->name,0,1) }}</span>
                 <span>{{ auth()->user()->name }}<small>{{ __('مدير المساحة') }}</small></span>
@@ -46,7 +49,7 @@
                 <a class="btn primary" href="{{ route('members.create') }}"><x-i name="plus" />{{ __('مشترك جديد') }}</a>
             </header>
             <dialog id="finder" aria-labelledby="search-title">
-                <div class="between"><h2 id="search-title">{{ __('بحث سريع') }}</h2>
+                <div class="between"><h2 id="search-title"><x-i name="search" /> {{ __('بحث سريع') }}</h2>
                     <button type="button" class="plain" data-close aria-label="{{ __('إغلاق') }}"><x-i name="x" /></button>
                 </div>
                 <form method="get" action="{{ route('members.index') }}" class="stack">

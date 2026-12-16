@@ -671,15 +671,11 @@ dialog form {
             background-color var(--motion-touch), color var(--motion-touch),
             box-shadow var(--motion-touch), border-color var(--motion-touch);
     }
-    :is(.btn, button.plain, .topsearch):not(:disabled):active {
-        transform: scale(.98);
-    }
     .stats > .card, .charts > .card {
         transition: box-shadow var(--motion-panel), border-color var(--motion-panel);
     }
-    .theme-switch :is(body, header, aside, .login, dialog, .card, input, select, th, kbd) {
-        transition: background-color var(--motion-panel), color var(--motion-panel),
-            border-color var(--motion-panel), box-shadow var(--motion-panel);
+    .theme-switch :is(header, aside, .login) {
+        transition: background-color var(--motion-touch), color var(--motion-touch);
     }
 }
 @media screen and (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
@@ -690,7 +686,7 @@ dialog form {
 }
 @media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     :is(.btn, button.plain, .topsearch):not(:disabled):hover:not(:active) {
-        transform: translateY(-1px);
+        box-shadow: 0 3px 8px #244acc1f;
     }
     :is(.stats, .charts) > .card:hover {
         box-shadow: 0 7px 18px #16356814;
@@ -706,4 +702,252 @@ dialog form {
 }
 @media print {
     #post-status { display: none; }
+}
+
+/* 016 · Paint the orbit separately from values and interactive targets. */
+:root {
+    --spring: cubic-bezier(.2,.9,.28,1.22);
+    --nudge: 4px;
+    --press: .84;
+    --glow: .16;
+    --signal: #ff723f;
+}
+[dir="rtl"] { --nudge: -4px; }
+.motion-choice {
+    margin-block: 26px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 500;
+}
+.motion-choice span, #search-title { display: inline-flex; align-items: center; gap: 7px; }
+.motion-choice .icon { width: 18px; color: var(--violet); }
+#motion {
+    width: auto;
+    flex: 1;
+    max-width: 145px;
+    margin-inline-start: auto;
+    padding: 5px;
+    min-height: 40px;
+    font-size: 14px;
+    background: var(--bg);
+    border-radius: 12px;
+}
+.motion-choice[hidden] { display: flex; visibility: hidden; }
+#motion-limit { width: 100%; color: var(--mute); }
+#motion-limit[hidden] { display: none; }
+#side .motion-choice { margin-top: auto; padding-top: 22px; }
+#side .sidefooter { margin-top: 0; }
+.loginform .motion-choice { border-top: 1px solid var(--line); padding-top: 16px; }
+@media screen {
+    .shell {
+        background: radial-gradient(ellipse 80% 420px at 50% 0, #486bff10, transparent);
+    }
+    .login {
+        background: radial-gradient(ellipse at 50% 0, #506eff18, transparent 62%), var(--paper);
+    }
+    .loginform h1::after {
+        content: "";
+        display: inline-block;
+        width: .23em;
+        height: .23em;
+        margin-inline-start: .22em;
+        background: var(--signal);
+        border-radius: 50%;
+    }
+    .cover { border-radius: 32px; isolation: isolate; }
+    .cover img { z-index: -1; }
+    .trajectory, .trajectory::before, .trajectory i, .trajectory i::after {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 50%;
+    }
+    .trajectory {
+        width: 92%;
+        aspect-ratio: 1;
+        top: -23%;
+        right: -25%;
+        transform: rotate(-24deg) scaleY(.53);
+        border: 1px solid #ffffff9c;
+        box-shadow: 0 0 0 24px #ffffff08;
+    }
+    .trajectory::before {
+        content: "";
+        inset: 7%;
+        border: 1px dashed #ffffff70;
+    }
+    .trajectory i { inset: -1px; }
+    .trajectory i::after {
+        content: "";
+        background: var(--signal);
+        border: 2px solid white;
+        width: 12px;
+        height: 12px;
+        top: 50%;
+        left: 0;
+        transform: translate(-50%, -50%) scaleY(1.87);
+        box-shadow: 0 0 0 7px #ffffff30;
+    }
+    .income { overflow: hidden; }
+    .income .trajectory {
+        width: 62%;
+        top: -30%;
+        inset-inline-end: -21%;
+        inset-inline-start: auto;
+        z-index: -1;
+        transform: rotate(24deg) scaleY(.64);
+    }
+    [dir=rtl] .income .trajectory { transform: scaleX(-1) rotate(24deg) scaleY(.64); }
+    .income strong, .balances b, .sum { font-variant-numeric: tabular-nums; }
+    .income a { min-height: 26px; }
+    .balances a { position: relative; isolation: isolate; }
+    .balances a::before {
+        content: "";
+        display: block;
+        height: 3px;
+        width: 26px;
+        background: var(--plot);
+        border-radius: 4px;
+        margin: 0 auto 7px;
+    }
+    .balances a:nth-child(2)::before { background: #0bb599; }
+    .balances a:last-child::before { background: var(--signal); }
+    .income::after, .cover::after, .balances a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle 160px at var(--light-x) var(--light-y),white,transparent);
+        opacity: 0;
+    }
+    .balances a::after {
+        background: radial-gradient(circle 100px at var(--light-x) var(--light-y),var(--plot),transparent);
+        z-index: -1;
+    }
+    .balances a.lit { --glow: .1; }
+    nav a, .queues a, .btn, button.plain:not(#eye), .topsearch {
+        position: relative;
+        overflow: hidden;
+    }
+    #eye { overflow: hidden; }
+    nav { isolation: isolate; }
+    nav a[aria-current] {
+        overflow: visible;
+        background: transparent;
+    }
+    nav a[aria-current]::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset: 0;
+        background: var(--soft);
+        border-inline-start: 3px solid var(--plot);
+        border-radius: 12px;
+        z-index: -1;
+    }
+    nav a[aria-current]::after { box-shadow: 0 0 0 4px #f76a3521; }
+    .queues a[aria-current] { box-shadow: inset 0 -2px var(--plot), 0 2px 6px #18306512; }
+    .glint, .dawn {
+        position: absolute;
+        width: 210px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, currentColor 5%, transparent 70%);
+    }
+    nav [aria-current] .glint { width: 40px; }
+    .dawn {
+        position: fixed;
+        width: min(120vmax, 1100px);
+        background: radial-gradient(circle, transparent 25%, var(--plot) 49%, transparent 68%);
+        z-index: 12;
+    }
+    #finder { padding: clamp(16px, 4vw, 28px); }
+    #finder::backdrop { backdrop-filter: none; background: #071b3f99; }
+    #search-title .icon, #eye[aria-pressed=true] { color: var(--violet); }
+    #finder input { height: 52px; font-size: 16px; }
+    #finder .link { display: inline-flex; min-height: 36px; }
+    #finder .duo button { min-height: 48px; }
+    #finder .duo button:focus-visible { box-shadow: 0 0 0 4px var(--soft); }
+    :focus-visible:not(.dot) { outline: 2px solid var(--plot); outline-offset: 3px; }
+    .income a:focus-visible { outline-color: white; }
+    .filters select:has(option:checked:not([value=""])), .filters input:not(:placeholder-shown):not([type=date]) {
+        border-color: var(--plot);
+        background: var(--soft);
+    }
+    input:user-invalid { border-color: #cd3845; box-shadow: 0 0 0 3px #e840481a; }
+    button:disabled { opacity: .72; cursor: progress; }
+    .notice { border-inline-start: 4px solid currentColor; }
+    .notice.ok .icon { flex: none; }
+    .empty { border-radius: 18px; background: var(--bg); }
+}
+@keyframes orbit-settle { from { transform: rotate(-95deg); } }
+@keyframes orbit-rail { from { transform: translateY(var(--prior)); } }
+@keyframes orbit-slide { from { opacity: .65; translate: var(--nudge) 0; } }
+@keyframes orbit-pop { from { scale: .65; rotate: -20deg; } }
+@keyframes orbit-line { from { transform: scaleX(.25); opacity: .35; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+    .trajectory i { animation: orbit-settle 610ms var(--motion-out); }
+    .trajectory { transition: rotate var(--motion-enter) var(--motion-out); }
+    .lit .trajectory { rotate: var(--tilt); }
+    .income::after, .cover::after, .balances a::after { transition: opacity var(--motion-panel); }
+    .income.lit::after, .cover.lit::after, .balances a.lit::after { opacity: var(--glow); }
+    .arriving::before { animation: orbit-rail var(--motion-enter) var(--spring); }
+    .open nav a { animation: orbit-slide var(--motion-panel) var(--motion-out) backwards; }
+    .open nav a:nth-child(2) { animation-delay: 40ms; }
+    .open nav a:nth-child(3) { animation-delay: 80ms; }
+    .open nav a:nth-child(4) { animation-delay: 120ms; }
+    .balances a::before { animation: orbit-line var(--motion-enter) var(--motion-out) backwards; }
+    .balances a:nth-child(2)::before { animation-delay: var(--motion-step); }
+    .balances a:last-child::before { animation-delay: calc(2 * var(--motion-step)); }
+    .notice.ok .icon, #theme[aria-pressed] .icon, .plans label:has(:checked) .icon {
+        animation: orbit-pop var(--motion-enter) var(--spring);
+    }
+    .charts + .card h2 { position: relative; }
+    .in-view::after {
+        content: ""; position: absolute; width: 22px; height: 3px;
+        inset-inline-start: 0; bottom: -5px;
+        background: var(--signal); border-radius: 3px;
+        animation: orbit-line var(--motion-enter) var(--spring);
+    }
+    nav a, .queues a, .followrow, tr, .plans label, .filters, .link, .btn .icon,
+    input, select, nav .icon, .balances a::before, .queues b, .topsearch .icon {
+        transition: color var(--motion-touch), background-color var(--motion-touch),
+            border-color var(--motion-touch), box-shadow var(--motion-touch),
+            translate var(--motion-panel) var(--spring), scale var(--motion-panel) var(--spring);
+    }
+    :root:not([data-motion=reduce]) :is(nav a,.queues a,.btn,.plain,.topsearch):active .icon {
+        scale: var(--press);
+    }
+    #finder[open] .duo { animation: orbit-slide var(--motion-panel) var(--motion-out) 45ms backwards; }
+    @supports (transition-behavior: allow-discrete) {
+        #finder::backdrop {
+            transition: opacity 150ms, display 150ms allow-discrete, overlay 150ms allow-discrete;
+        }
+        #finder:not([open])::backdrop { pointer-events: none; opacity: 0; }
+    }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion=reduce]) :is(nav a,.btn,.topsearch):hover .icon { translate: var(--nudge) 0; }
+    :root:not([data-motion=reduce]) .balances a:hover::before { scale: 1.55 1; }
+    .followrow:hover, .filters:focus-within { background-color: var(--bg); }
+    .plans label:hover, .pager a:hover { border-color: var(--plot); }
+}
+@media screen and (max-width:760px) {
+    .cover .trajectory { width: 76%; top: -55%; }
+    .income .trajectory { top: -15%; }
+    .motion-choice { margin-block-end: 8px; }
+}
+[data-motion=reduce] *, [data-motion=reduce] *::before, [data-motion=reduce] *::after,
+[data-motion=reduce] dialog::backdrop {
+    transition: none !important;
+    animation: none !important;
+}
+[data-motion=reduce] :is(.btn, button.plain, .topsearch, .stat) { transform: none !important; }
+[data-motion=reduce] .lit .trajectory { rotate: none; }
+@media print {
+    .motion-choice, .glint, .trajectory, .dawn { display: none !important; }
 }

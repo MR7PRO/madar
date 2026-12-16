@@ -12,11 +12,15 @@
                         value="{{ old('email') }}" placeholder="name@example.com"></label>
                 <label>{{ __('كلمة المرور') }}<span class="pass"><input type="password" id="password" name="password" dir="ltr"
                             autocomplete="current-password" required placeholder="••••••••"><button type="button"
-                            class="plain" aria-label="{{ __('عرض كلمة المرور') }}" id="eye" data-hide="{{ __('إخفاء كلمة المرور') }}"><x-i
+                            class="plain" aria-label="{{ __('عرض كلمة المرور') }}" id="eye" aria-pressed="false" data-hide="{{ __('إخفاء كلمة المرور') }}"><x-i
                                 name="eye" /></button></span></label>
                 <button class="btn primary">{{ __('تسجيل الدخول') }} <x-i name="arrow-left" /></button>
             </form>
+            <x-preferences motion />
         </section>
-        <div class="cover"><img src="{{ asset('assets/studio.png') }}" alt=""></div>
+        <div class="cover">
+            <span class="trajectory" aria-hidden="true"><i></i></span>
+            <img src="{{ asset('assets/studio.png') }}" alt="">
+        </div>
     </main>
 @endsection

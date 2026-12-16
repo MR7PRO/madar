@@ -11,6 +11,7 @@
     <div class="stats">
         <section class="pulse card">
             <div class="income">
+                <span class="trajectory" aria-hidden="true"><i></i></span>
                 <div class="stathead"><x-i name="wallet-cards" />{{ __('مقبوضات الشهر') }} · {{ $asOf->locale(app()->getLocale())->translatedFormat('F') }}</div>
                 <strong><bdi>{{ money($income) }}</bdi> <em>₪</em></strong>
                 <a href="{{ route('payments.index') }}">{{ __('سجل المدفوعات') }} <x-i name="arrow-left" /></a>

@@ -194,7 +194,7 @@ The preceding ledger records historical work. [Current results](../docs/unified.
 
 |ID|Acceptance and work|Checkpoint|
 |---|---|---|
-|U016a/b|Restore orbital desk and stable targets. Verify pointer, touch, history and native dialog.|Recovered 015 baseline and scope.|
+|U016a/b|Restore orbital desk and stable targets. Verify pointer, touch, history and native dialog.|Restored desk and reserved preference layout. Catalog 184 keys, 180 literals, no failures. Browser checks next.|
 |U017a/b|Respect device reduction, test bilingual controls and compare performance.|Awaiting restored tree checks.|
 |U018a/b|Reconcile academic traceability, presentation, rights, report and media.|Reconstruction in progress.|
 |U019a/b|Independent reference, gates, clean extraction, remote verification and asset comparison.|Gated on checked local bytes.|
