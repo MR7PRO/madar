@@ -52,7 +52,7 @@ SQLite is suitable for this local exercise. There is one staff role, no bank rec
 1. The language button submits its own CSRF-protected form. It sits outside the active payment or member form. A dirty form gets a confirmation prompt when JavaScript is available.
 2. SessionController accepts ar or en and returns to the previous page. The next web request applies DeskLocale after the session is available. Sign-out invalidates that session.
 3. A Blade component picks direction, labels and localized date names. A plan on the live form uses the display catalog. On a receipt, the stored plan name remains exactly as collected. Member and staff names never enter the translation function.
-4. The browser remembers only the theme key for this feature. A storage exception still permits a single-page toggle. The print stylesheet stays independent of dark appearance.
+4. The browser remembers the theme and motion keys for presentation. A storage exception still permits a single-page toggle. The print stylesheet stays independent of dark appearance.
 
 The dashboard loads a single preview by state and eager loads the owners. The queue is a current snapshot. The chart is a sequence of past collections. A paused member may have debt, so the three follow-up totals must never be added to infer unique membership. [UI decisions](experience.md) include the example and [U1–U6](../specs/013-desk/spec.md) state what could falsify it.
 

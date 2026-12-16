@@ -51,3 +51,15 @@ An independent review started with an unchanged 32-test archive. The evidence we
 The second review asked what happens outside the rendered form. An omitted field after viewing a quote reproduced an unwanted extension. A same-version session fallback closes that path. A different reviewer moved the clock during a directory read and exposed a contradictory badge. We kept the original contract, recorded a fourth specific path separately, and wrote the 44th test. Both reproductions are in [the second red record](evidence/hardening/recheck-red.txt).
 
 The [implementation commits](evidence/hardening/history.txt), [initial observations and rechecks](agent-lab.md) and [release findings](closeout.md) explain the sequence. Task numbers record dependencies without claiming elapsed days.
+
+## 015–017 · What can safely move?
+
+After the first submission, [015](motion-015.md) added restrained motion around the desk. A fresh [baseline](baseline-016.md) made two remaining gaps visible. The selected navigation item jumped between pages, and a user could reduce motion only by changing an operating-system setting. A person entering a payment still needed a stable button and a reliable answer to a different question, whether the money had been recorded.
+
+The later design separates physical gestures from business events. Press feedback belongs to the device. A disabled submit control means a valid request has been sent for processing. Only a server response can present a receipt. Put that distinction under pressure by entering an invalid phone, correcting it, clearing the remaining 60 and pressing the renewal confirmation twice. Compare the resulting requests, the printed receipt and the updated subscription. The expected sequence is still 120, 60 and 180.
+
+## 018–019 · What can another reviewer prove?
+
+The [owner's change of direction](project-memory.md) connects the assessed project and the public walkthrough. They share the same implementation. The older report remains a dated record within Part II of the [journal](../report.pdf). Part I explains the later decisions and shows the newer screens. The [assignment matrix](traceability.md) separates required behavior from additional design work.
+
+The release check moves outside the application. A passing checkout cannot prove that its archive contains the hidden agent definitions or opens in a fresh folder. Likewise, two archives with identical filenames may contain different bytes. Follow the [recorded checks](unified.md), then compare the delivered ZIP against the external digest. Leave platform and publication claims open whenever their own evidence is absent.

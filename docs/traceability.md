@@ -1,4 +1,38 @@
-# Requirements traceability · 36 acceptance rows
+# Requirements traceability
+
+[Course map](course.md) · [Decision log](project-memory.md) · [Tasks](../plans/tasks.md) · [Current checks](unified.md) · [Report](../report.pdf)
+
+## Original brief and evidence
+
+The A-series below paraphrases the original Web Development 3 assignment. Lecture numbers identify relevant ideas from the supplied Professional Vibe Coding v1.0 reference. They are explanatory links, not additional assignment requirements. **Verified** identifies an observed implementation or a recorded check. **Partially Verified** identifies an external outcome that cannot be established from source alone. Final artifact checks belong to the matching external Release-Verification.md. Delivery to a university portal or assessment by an instructor is outside this record.
+
+|Brief and concept|Requirement and implementation|Review or procedure|Test and evidence|Status|
+|---|---|---|---|---|
+|A01 · Apply agentic engineering, L01–07 and 18|[AGENTS.md](../AGENTS.md) routes work. [014 R21](../specs/014-hardening/spec.md) and [018](../specs/018-portfolio/spec.md) make the method inspectable.|Four profiles and six task-specific procedures. Human decisions are recorded separately.|[Evaluation](skills-evaluation.md) covers positive and unrelated prompts. [Course map](course.md) traces 19 lecture topics.|Verified|
+|A02 · Build a web application for one coworking space, L16|[AC01 and AC09](spec.md). [Desk routes](../routes/web.php) and [dashboard](../resources/views/dashboard.blade.php) provide the browser option.|madar_miftahdesk and madar-miratalign|[DeskTest](../tests/Feature/DeskTest.php) and [DisplayTest](../tests/Feature/DisplayTest.php), [baseline](baseline-016.md).|Verified|
+|A03 · Maintain members, L15–16|AC02. [MemberController](../app/Http/Controllers/MemberController.php) and [MemberRequest](../app/Http/Requests/MemberRequest.php).|madar_miftahdesk reviews the entry path.|DeskTest covers delayed plan choice, search, edits and bad phones. [Run](evidence/hardening/gates.txt).|Verified|
+|A04 · Manage subscriptions, L15–16|AC03, AC08, R18. [MembershipService](../app/Services/MembershipService.php) opens one contract.|madar_falakclock and madar-orbitproof check period edges.|[Concurrent opening](../scripts/race.php) accepts a single winner. [Independent review](agent-lab.md).|Verified|
+|A05 · Record payments, L12 and 15|AC04, AC08, H1–H2. [PaymentController](../app/Http/Controllers/PaymentController.php) and MembershipService.pay.|madar_sanadwatch uses madar-qisttrace.|[BillingTest](../tests/Feature/BillingTest.php) rejects excess amounts and replay. [Ledger controls](../scripts/challenge.php) detect altered balances.|Verified|
+|A06 · Freeze temporarily, L15 and 17|AC07, R17. MembershipService and [Subscription](../app/Models/Subscription.php).|madar_falakclock and madar-orbitproof|[CalendarTest](../tests/Feature/CalendarTest.php) and [BoundaryTest](../tests/Feature/BoundaryTest.php). [Recheck](evidence/hardening/falakclock-recheck.md).|Verified|
+|A07 · Renew automatically on valid renewal payment, L13 and 18|AC06 and [010 H3–H4](../specs/010-settlement-handoff/spec.md). A confirmed full renewal payment itself creates coverage. No separate manual extension.|madar_sanadwatch and madar-waslshift distinguish review from collection.|[HandoffTest](../tests/Feature/HandoffTest.php) checks the old offer expires. [D02](project-memory.md) explains why settlement can end the visit.|Verified|
+|A08 · Refuse renewal while indebted, L15 and 17|AC05, AC08. MembershipService.pay rejects a full renewal fee while even a positive remainder exists.|madar_sanadwatch and madar-qisttrace|BillingTest and [reconciliation](../.agents/skills/madar-qisttrace/scripts/reconcile.php). The prior-debt control fails on a corrupted ledger.|Verified|
+|A09 · Supply custom review, testing and scope procedures with project instructions, L02, 06, 07 and 12|R20–21. [CLAUDE.md](../CLAUDE.md), AGENTS.md, [guard](../scripts/scope.py) and individual contracts.|madar_rasmguard and madar-miqsat compare allowed paths and content.|[Nine mutations](../scripts/scope_controls.py), [recorded reviews](agent-lab.md) and [evaluation](skills-evaluation.md).|Verified|
+|A10 · Submit 120221684.zip with hidden definitions, sources and docs, excluding dependency directories, L04 and 15|R22 and [019](../specs/019-release/spec.md). [Archive validator](../scripts/check-archive.php) checks required and excluded entries.|madar_miftahdesk and madar-bidayascope|The [baseline](baseline-016.md) is historical. Verify each new extraction, CRC and final hash separately in the external record.|Partially Verified until exact-byte check|
+|A11 · Include one PDF explaining SPEC and AI use, L18|R21–22, [018](../specs/018-portfolio/spec.md). [report.pdf](../report.pdf) connects decisions, failures and fixes.|Compare actual delegated work with the [review lab](agent-lab.md) and [current evidence](unified.md).|Inspect the contents page and internal destinations. The archive validator detects missing or extra PDFs.|Verified in source. Archive covered by A10.|
+
+Choosing a web dashboard instead of an API-only project was allowed. The optional use of ChatGPT to suggest suitable requirements is not a separate assessed output. D02 records the interpretation of “renew on payment”. An ordinary installment never grants another cycle. Bilingual presentation, motion, release engineering and public visibility extend the brief.
+
+## Changes after the initial submission
+
+|Specification|Observable behavior or delivery|Implementation and check|Evidence|
+|---|---|---|---|
+|[015 M1–M4](../specs/015-motion/spec.md)|Restrained entrances, native focus, localized submission lock, print and reduced-motion exclusions.|[desk.css](../public/assets/desk.css), [app.js](../public/assets/app.js) and [browser smoke](../scripts/browser_smoke.py).|[015 observations](motion-015.md) and [fresh baseline](baseline-016.md).|
+|[016 AC-016](../specs/016-orbit/spec.md)|An illuminated surface never takes the hit target. A press never confirms money.|[Login](../resources/views/login.blade.php), [layout](../resources/views/layout.blade.php), dashboard and assets. Replay the three requests and revisit history.|[U016a–b](../plans/tasks.md) and [run record](unified.md).|
+|[017 AC-017](../specs/017-access/spec.md)|Reduced motion wins. Language, preference, focus, print and phone width remain usable.|[Preferences](../resources/views/components/preferences.blade.php), [catalog](../lang/en.json), [interaction checks](../scripts/interaction.py).|[U017a–b](../plans/tasks.md) and [run record](unified.md).|
+|[018 AC-018](../specs/018-portfolio/spec.md)|Trace the same product from the brief to observed screens.|[README](../README.md), journal, course and privacy review. Check paths and render the PDF.|[U018a–b](../plans/tasks.md) and [run record](unified.md).|
+|[019 AC-019](../specs/019-release/spec.md)|Keep earlier artifacts immutable. Bind new ZIP and uploaded assets to the same commit.|[CI](../.github/workflows/madar.yml), [quality](../scripts/quality.py), archive inspection and download comparison.|[U019a–b](../plans/tasks.md) and [run record](unified.md). Final statuses depend on the external record.|
+
+## Original 36 acceptance rows through 014
 
 Each row states a user goal followed by its observable rule and failure boundary. AC and H describe the employee, U the desk operator, I the installer and Q the maintainer. R14–R22 identify the reviewers and users in the linked specification. The plan for I and Q is embedded in its specification. The links to [the task ledger](../plans/tasks.md) identify task numbers, not dates. Evidence from a red case must be read with [the green run](evidence/hardening/gates.txt). The [full test inventory](evidence/hardening/test-inventory.txt) gives method names.
 

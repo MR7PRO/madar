@@ -62,3 +62,15 @@ The first test patch reused an existing filename. A reduced suite count exposed 
 |D12. Should the schema or staff model change?|The user retained existing business rules. No approval for a schema, permission or pricing change is inferred. Retaining the single staff role, SQLite and version check is a technical decision.|R18–20, T81–84. AccessTest, race.php, seal and the unchanged migrations.|
 
 No verbatim question or rationale is attributed to the owner when the source only establishes the decision. [Decision effects](traceability.md) connect these records to actual behavior.
+
+## Decisions for the unified successor · 16 December 2026
+
+The original instructions for 015 called for a separate post-submission improvement. The owner subsequently changed the direction. These decisions apply from 016 onward and do not alter the chronology of any earlier submission.
+
+|ID and question|Alternatives and recommendation|Owner decision and boundary|What would disprove compliance?|
+|---|---|---|---|
+|D13 · What should move?|Retain the static selection jump or add feedback to the selected surface. Keep monetary facts and focus targets stationary and decorate their surroundings.|The owner requested richer motion, pointer and touch response, plus accessible alternatives. The specific native effects and client storage are implementation choices. No change to payment intent was requested.|016–017, U016a–U017b. Replay the three payments, rapid clicks, 320 px chart focus, reduced motion and print. A shifted target or altered sum fails.|
+|D14 · Which project goes forward?|Separate the showcase from the assessed source or present the same verified tree to both readers. Prefer a single commit and the same ZIP with an external verification record.|The owner selected one successor, authorized public sharing of the complete solution with name and university number, and confirmed the course permits it. This is an owner statement. It does not establish a grade, a new submission, or institutional endorsement.|018–019, U018a–U019b. Compare the release asset with the local digest. Verify the historical record is still identifiable. Check unrelated personal data separately.|
+|D15 · Who may reuse the work?|A manifest declaration alone leaves documentation rights unclear. Confirm terms for original contributions and keep third-party notices separate.|The owner confirmed MIT for their own original work. No license for the supplied course collection, third-party private information or other people's work follows from that choice.|018–019, U018b and U019a. Inventory sources, assets and notices. Omit the private course collection. Escalate any unresolved redistribution restriction.|
+
+Public source access does not authorize live service deployment, use of real customer information or changes to the desk's authentication policy. See [current checks and limits](unified.md).

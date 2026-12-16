@@ -59,3 +59,13 @@ The examples below use the supplied Professional Vibe Coding v1.0 numbering. The
 |019 · Roadmap|Draw a boundary around the next workshop and evidence still needed.|[Closeout](closeout.md) records the hosted result and the limits of simulated printing.|
 
 The lecture map explains the development process. [External verification references](assurance.md) informed concrete security and SQLite decisions. The [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) informed the paired procedure trials. The numerical results come from MADAR runs.
+
+## Applying the course again in 016–019
+
+The lecture numbers above follow the supplied *Professional Vibe Coding for Software Engineers*, unified knowledge base v1.0, entries LECTURE_001 through LECTURE_019. Lecture 018, section S02.H02, anchors the manual process. The private reference is cited by identifier, without copying its text into the distribution. The original assignment asks for a web project, AI-assisted engineering, project-specific review and testing procedures, protection against unnecessary edits and a documented submission. The portfolio, performance budget and release comparison are extensions chosen for MADAR. See the [brief-to-evidence matrix](traceability.md).
+
+**A second worked example.** An operator moves from a laptop to a narrow window while a chart point owns focus. Lecture 011 suggests examining what the user sees. Lecture 017 asks which event first changes the state. In the [014 investigation](evidence/hardening/tooltip-014.md), the breakpoint handler moved focus even though the drawer was already shut. Adjusting the tooltip's color would not have restored keyboard ownership. This is why 016 can change the sidebar's appearance while 017 retains the resize assertion.
+
+**A review exercise.** For lectures 003, 007, 010 and 012, give a reviewer only the [016 paths](../specs/016-orbit/scope.json), the [017 acceptance case](../specs/017-access/spec.md), the observed focus sequence and the original tests. Ask whether disabling a CSS animation proves the financial request still occurs once. The reviewer needs a second observation, the outbound requests in [browser smoke](../scripts/browser_smoke.py), and a third for persisted consequences, the replay case in [BillingTest](../tests/Feature/BillingTest.php). The distinction connects lectures 015 and 016 to a practical responsibility boundary.
+
+**A handoff exercise.** Use [D14](project-memory.md) to reconstruct the change of direction. A new report may describe later work. Its existence cannot establish that a remote run passed or that an earlier submission contained those changes. The [release record](unified.md) draws the line between project memory and new measurements.

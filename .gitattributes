@@ -6,7 +6,6 @@
 *.md diff=markdown
 *.php diff=php
 
-CHANGELOG.md export-ignore
 .styleci.yml export-ignore
 /START-MADAR.cmd text eol=crlf
 *.pdf binary

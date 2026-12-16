@@ -196,5 +196,5 @@ The preceding ledger records historical work. [Current results](../docs/unified.
 |---|---|---|
 |U016a/b|Restore orbital desk and stable targets. Verify pointer, touch, history and native dialog.|Restored desk and reserved preference layout. Catalog 184 keys, 180 literals, no failures. Chromium smoke and edge press passed.|
 |U017a/b|Respect device reduction, test bilingual controls and compare performance.|Passed bilingual touch at five widths, OS override, no errors, 56,381 bytes and zero mobile shift. PHP 44 tests, 457 assertions, six races, 14 controls.|
-|U018a/b|Reconcile academic traceability, presentation, rights, report and media.|Reconstruction in progress.|
-|U019a/b|Independent reference, gates, clean extraction, remote verification and asset comparison.|Gated on checked local bytes.|
+|U018a/b|Reconcile academic traceability, presentation, rights, report and media.|Verified 54-page journal, 11 portfolio screenshots and 97 sampled frames. Local link check recorded with the release.|
+|U019a/b|Independent reference, gates, clean extraction, remote verification and asset comparison.|Follow [local gate evidence](../docs/unified.md) and the external record for exact ZIP and remote status.|
