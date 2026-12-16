@@ -10,26 +10,34 @@
 |Integration and negative checks|Six pairs use 12 PHP workers. Fourteen challenge signals include both success and intentional rejection. Nine unauthorized changes and one clean Git control were checked.|
 |[Local browser](evidence/hardening/browser.txt) and [independent review](evidence/hardening/miftahdesk-recheck.md)|Chromium keyboard, print media, bilingual corrections, 204 tooltip positions and one accepted renewal after double activation. The catalog has 178 entries and 174 scanned literals.|
 |Native [Windows launch](evidence/hardening/windows-014.md)|The owner reached the application with XAMPP PHP 8.2.12 and Composer 2.10.3. The executable was `C:\xampp\php\php.exe` and the loaded configuration was `C:\xampp\php\php.ini`. Write checks passed. Setup found no migrations due, seeded the database and started `http://127.0.0.1:8000`.|
-|[GitHub Actions](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965)|**Failed at the browser step.** Both Ubuntu jobs passed PHPUnit and package validation. The [Actions log excerpts](evidence/hardening/actions-014.txt) include the hosted failure and the retry.|
-|Final submission|**120221684.zip** passed CRC, archive policy and both clean Linux extractions. It contains **265 files** and **75 directory entries**. The one report is [report.pdf](../report.pdf) with 45 pages.|
+|[GitHub Actions](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559)|**Passed** on the corrected implementation. Both Ubuntu jobs completed the quality script. The PHP 8.4 browser step passed the new retained-focus assertion and the original 320 px test.|
+|Final submission|**120221684.zip** passed CRC, archive policy and both clean Linux extractions. It contains **267 files** and **75 directory entries**. [report.pdf](../report.pdf) has 46 pages.|
 
-### Reading the hosted result
+### Why the 320 px test failed
 
-GitHub checked out `90f54a370ab7971396e2e83f9c52015b6f8d22f2` in the private repository `MR7PRO/madar-revision-014` on 15 December 2026. The Git tree `1b43288567df38adc27ab8ad1a5ccb5a8b557c36` matches the received Revision 014 files before the documentation update. The following observations come from **Madar release checks** on a push to main.
+On 15 December the [earlier workflow](https://github.com/MR7PRO/madar-revision-014/actions/runs/49646204925) failed at the original line 43. Its download log identified Playwright's bundled browser, but did not record the running executable. The [diagnostic run](https://github.com/MR7PRO/madar-revision-014/actions/runs/49650069437) measured both. Under Playwright 1.66.0, the runner used Chrome 158.0.8127.88 through CHROME_BIN. Launching the bundled engine explicitly selected Chromium 160.0.8195.19.
 
-|Hosted job on Ubuntu 26.04|Completed checks|Conclusion|
+On Chromium 160, the seven-day chart gained focus first. A pending breakpoint callback moved it to the menu toggle. At the assertion, the last point's generated content was `none`. The same failure appeared in 6 of 32 timed transitions on the runner browser and 4 of 32 on the bundled browser. The [original logs](evidence/hardening/actions-014.txt) remain historical evidence.
+
+The handler now checks whether the drawer was open or contained focus before restoring focus to its toggle. The new regression failed against the original JavaScript and passed with the fix. All 29 previous browser assertions remain, including the original content and horizontal bounds check. The independent [focus review](evidence/hardening/tooltip-014.md) covers actual rendered border coordinates, both reading directions, Escape and shade clicks.
+
+### Hosted acceptance · 16 December 2026
+
+The [initial push after the focus fix](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784311953) stopped at Composer audit before PHPUnit. A new advisory set affected six Symfony packages. The owner approved just those six patch upgrades to 7.4.27. The previous scope and seal caught the lock change. A separate reviewer checked the new package records before issuing an updated reference. The audit stayed enabled.
+
+The source commit `5daf33a09822c83232d578645638143b8791147c` ran on [main](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559) in the private repository `MR7PRO/madar-revision-014`. The [original workflow](../.github/workflows/madar.yml) ran unchanged. See the [hosted excerpts](evidence/hardening/tooltip-runs.txt) for UTC observations.
+
+|Ubuntu 26.04 · Composer 2.11.4|Completed checks|Conclusion|
 |---|---|---|
-|[PHP 8.2.36](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900669974) · Composer 2.11.4|44 tests, 457 assertions, six two-worker cases, 14 challenge checks, catalog and candidate ZIP passed.|Success. The workflow assigns browser testing to 8.4 only.|
-|[PHP 8.4.28](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152900670574) · Composer 2.11.4|The same quality checks passed, including 44 tests and 457 assertions.|Failure. Playwright 1.66.0 with Chrome Headless Shell 160.0.8195.19 stopped at [browser_smoke.py](../scripts/browser_smoke.py) line 43.|
-|[8.4 retry](https://github.com/MR7PRO/madar-revision-014/actions/runs/49644663965/job/152902693068)|The failed job repeated all quality checks successfully, including 44 tests and 457 assertions.|Failure at the same tooltip assertion on line 43. GitHub retained the successful 8.2 result.|
+|[PHP 8.2.36](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559/job/153377554141)|44 PHPUnit tests, 457 assertions, six two-worker cases, 14 challenge controls, catalog and source archive.|Passed. Browser assigned to 8.4 only.|
+|[PHP 8.4.28](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559/job/153377554752)|The same quality checks and the complete browser replay, including the 1440 to 320 px transition, payment and renewal checks.|Passed. The test now prints the running browser version.|
+|[Additional browser replay](https://github.com/MR7PRO/madar-revision-014/actions/runs/49784990358/job/153377605772)|The same source under Playwright 1.66.0 on runner Chrome and bundled Chromium. Full scenario and 32 timed transitions per browser.|Passed on both. Zero failures in 64 transitions.|
 
-The browser test focused the last chart point at 320 × 844. It checked both the tooltip content and its horizontal bounds. GitHub reported an assertion failure with exit 1. The log does not identify which condition failed. Later browser steps cannot be credited to that attempt. Local Chromium 158.0.8127.0 completed the same script. The difference in environments alone cannot establish a cause. The two jobs exercised the same 44 tests, so the count is per runtime.
+### Submitted archive
 
-### What the submitted copy contains
+The implementation run checked 341 entries. The hosted excerpts added one file for a total of **342 unique paths**. CRC and decompression, the archive checker, all local Markdown references and PDF navigation passed. Two fresh extractions in paths containing Arabic text and spaces passed PHPUnit, six concurrency cases, the synthetic controls and repeat setup under Linux PHP 8.2.32 and 8.4.28 with cached Composer packages. The 8.4 extraction also completed the browser script.
 
-The earlier 338-path ZIP in the hosted logs predates the two evidence files. The submitted ZIP has **340 unique entries**. Every file passed decompression and CRC verification, the archive checker accepted six skills, four roles and one PDF, and Markdown links resolved. Two clean extractions under a path containing Arabic text and spaces passed the full PHPUnit suite, the concurrency checks, the challenge controls and a repeat setup on Linux PHP 8.2.32 and 8.4.28 using cached packages. The 8.4 local browser replay passed.
-
-The release changes written records and the report. The seal updates only the checksum for [plans/tasks.md](../plans/tasks.md). The other 193 entries and the verifier remain unchanged. The external `Release-Verification.md` identifies the packaged bytes and records the post-packaging checks. Its digest stays outside the archive.
+The independent reviewer checked the previous 194-path seal and test inventory. Only the JavaScript, browser script, 014 specification and plan, six-package patch in composer.lock, and task ledger received new sealed hashes. The other 188 stayed identical. The external `Release-Verification.md` records the final packaging commit, final workflow and archive digest. Each runtime reruns the same 44 tests.
 
 ### Limits
 
@@ -97,6 +105,6 @@ With PHP zip enabled run `php scripts/check-archive.php ../120221684.zip`, subst
 
 The source candidate was extracted twice using locally cached packages. [Revision 013 runtime](evidence/runtime.txt) records these runs. [Earlier release](evidence/release.txt) is retained only as a historical comparison. Those 32 baseline tests include five DisplayTest cases. The separate [browser evidence](evidence/browser.txt) includes an Arabic payment sequence, English night mode, keyboard search and six English views at each of four widths. The browser script can emit screenshots to CAPTURE_DIR. Keep them outside the submission tree.
 
-The [task ledger](../plans/tasks.md) closes T75 for native launch. T76 still requires a physical printer. T83 and T87 record the separate hosted browser failure.
+The [task ledger](../plans/tasks.md) closes T75 for native launch. T76 still requires a physical printer. T83 and T87 now link the original failure to the independently verified correction.
 
 [Complete evidence index](evidence-index.md) · [Second PHP 8.2 gates](evidence/hardening/latest82.txt) · [Second PHP 8.4 extraction](evidence/hardening/latest84.txt)

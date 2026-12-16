@@ -1,6 +1,6 @@
 # Independent review | madar_miftahdesk
 
-> **Release note · 014.** This historical review predates the [native Windows launch](windows-014.md) and the [GitHub Actions run](actions-014.txt). The owner confirmed startup. Both hosted PHPUnit suites passed and the browser assertion failed. See [current results](../../verification.md).
+> **Release note · 014.** This historical review predates the [native Windows launch](windows-014.md) and the [GitHub Actions run](actions-014.txt). The owner confirmed startup. The original browser failure was resolved in the [focus review](tooltip-014.md). See [current results](../../verification.md).
 
 **Decision.** The original submission passed the Linux installation, archive and core desk checks. Two presentation issues remain in the baseline. The last chart tooltip crosses the phone viewport. The browser can prevent an Arabic form from showing its helpful phone-format message. Neither observation indicates a second payment.
 

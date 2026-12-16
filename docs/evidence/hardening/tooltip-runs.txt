@@ -1,0 +1,121 @@
+MADAR 014 | Focus and release checks | Selected GitHub job lines, UTC
+The headings are editorial. Terminal formatting is removed.
+Only the full main workflow determines release acceptance.
+The diagnostic branch checks out the stated source commit separately.
+Its additional probes do not change the released workflow or project.
+
+1. Parent 20dd4f8268ee5363ed2e868e4d389f2030067c6d
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49650069437/job/152920127230
+Original predicate and resize sampling. Both engines reproduced the failure.
+2026-12-15T21:20:18.1526408Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-15T21:20:45.5637166Z BROWSER 158.0.8127.88 /usr/bin/google-chrome
+2026-12-15T21:20:47.2525217Z MEASURE {"ok":true,"events":["narrow:true","focus:toggle","focus:dot"],"active":"dot","width":320,"anchor":278.3125,"content":"\"15/12 · 775 ₪\"","right":"-4px","w":"78.375px","inert":true}
+2026-12-15T21:21:02.7858395Z BROWSER 158.0.8127.88 /usr/bin/google-chrome
+2026-12-15T21:21:04.0752543Z SAMPLE 0 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:04.1234274Z SAMPLE 1 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:05.0864473Z SAMPLE 17 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:05.2709400Z SAMPLE 20 {'ok': False, 'trail': ['focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:05.3221309Z SAMPLE 21 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:05.3740607Z SAMPLE 22 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:05.9965851Z MEASURE failures 6 of 32
+2026-12-15T21:21:06.1310663Z AssertionError: 6
+2026-12-15T21:21:07.2519476Z BROWSER 160.0.8195.19 bundled
+2026-12-15T21:21:08.2097280Z MEASURE {"ok":false,"events":["focus:dot","narrow:true","focus:toggle"],"active":"toggle","width":320,"anchor":278.3125,"content":"none","right":"-4px","w":"auto","inert":true}
+2026-12-15T21:21:08.2952168Z   File "/home/runner/work/madar-revision-014/madar-revision-014/scripts/browser_smoke.py", line 43, in exercise
+2026-12-15T21:21:08.2958774Z AssertionError
+2026-12-15T21:21:09.4217011Z BROWSER 160.0.8195.19 bundled
+2026-12-15T21:21:11.3201649Z SAMPLE 20 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:11.3696686Z SAMPLE 21 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:11.4206832Z SAMPLE 22 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:11.4719065Z SAMPLE 23 {'ok': False, 'trail': ['focus:dot', 'focus:toggle', 'narrow:true'], 'active': 'toggle', 'content': 'none', 'width': 'auto', 'right': '-4px', 'inert': True} [['focus:dot', 'focus:toggle', 'narrow:true'], 'toggle']
+2026-12-15T21:21:11.9294478Z MEASURE failures 4 of 32
+2026-12-15T21:21:12.0178648Z AssertionError: 4
+2026-12-15T21:21:12.1003042Z AssertionError: [0, 1, 1, 1]
+
+2. Focus fix d848b6faa11755d512896280194556b7c7628e7e
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49784311953/job/153375295580
+This main push stopped at composer audit --locked before the browser step.
+2026-12-16T11:19:02.2889091Z Image: ubuntu-26.04
+2026-12-16T11:19:06.7648425Z ✓ PHP Installed PHP 8.4.28
+2026-12-16T11:19:07.2473395Z ✓ composer Added composer 2.11.4
+2026-12-16T11:19:13.1267900Z Found 25 security vulnerability advisories affecting 6 packages:
+On a separate diagnostic run the independent browser job passed, while
+the required audit stayed red. This result separates the two issues.
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49784617939/job/153376321033
+2026-12-16T11:20:42.1223426Z Image: ubuntu-26.04
+2026-12-16T11:20:46.9849945Z ✓ PHP Installed PHP 8.4.28
+2026-12-16T11:20:47.3353872Z ✓ composer Added composer 2.11.4
+2026-12-16T11:20:52.7032236Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-16T11:20:58.4104768Z OK (44 tests, 457 assertions)
+2026-12-16T11:21:02.3788826Z catalog=178 literals=174 failures=0
+2026-12-16T11:21:02.7743317Z PASS | 341 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+2026-12-16T11:21:06.3660794Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-16T11:22:08.2400552Z PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+2026-12-16T11:22:08.2403051Z PASS chart focus across 1440 to 320 / Chromium 158.0.8127.88
+2026-12-16T11:22:08.2422772Z PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+2026-12-16T11:22:08.2442699Z PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout
+2026-12-16T11:22:10.5832679Z BROWSER 158.0.8127.88 /usr/bin/google-chrome
+2026-12-16T11:22:15.3793045Z MEASURE failures 0 of 32
+2026-12-16T11:22:33.6723381Z PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+2026-12-16T11:22:33.6742541Z PASS chart focus across 1440 to 320 / Chromium 160.0.8195.19
+2026-12-16T11:22:33.6754661Z PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+2026-12-16T11:22:33.6772853Z PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout
+2026-12-16T11:22:35.6182790Z BROWSER 160.0.8195.19 bundled
+2026-12-16T11:22:39.7313139Z MEASURE failures 0 of 32
+
+3. Owner-approved Symfony patch 5daf33a09822c83232d578645638143b8791147c
+Full main workflow | Both jobs succeeded including the locked audit.
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559/job/153377554141
+2026-12-16T11:22:40.2209240Z Image: ubuntu-26.04
+2026-12-16T11:22:47.7021104Z ✓ PHP Installed PHP 8.2.36
+2026-12-16T11:22:48.3203905Z ✓ composer Added composer 2.11.4
+2026-12-16T11:22:57.8931443Z No security vulnerability advisories found.
+2026-12-16T11:23:02.2191141Z PASS syntax 80
+2026-12-16T11:23:02.3278692Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-16T11:23:03.2641558Z PASS discovery 32 retained of 44
+2026-12-16T11:23:08.0171156Z OK (44 tests, 457 assertions)
+2026-12-16T11:23:11.7104548Z catalog=178 literals=174 failures=0
+2026-12-16T11:23:12.1165271Z PASS | 341 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49784975559/job/153377554752
+2026-12-16T11:22:40.1122194Z Image: ubuntu-26.04
+2026-12-16T11:22:45.0750268Z ✓ PHP Installed PHP 8.4.28
+2026-12-16T11:22:45.5950108Z ✓ composer Added composer 2.11.4
+2026-12-16T11:22:52.1388396Z No security vulnerability advisories found.
+2026-12-16T11:22:55.5582789Z PASS syntax 80
+2026-12-16T11:22:55.6382994Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-16T11:22:56.3083591Z PASS discovery 32 retained of 44
+2026-12-16T11:22:59.8615804Z OK (44 tests, 457 assertions)
+2026-12-16T11:23:02.3763202Z catalog=178 literals=174 failures=0
+2026-12-16T11:23:02.6685490Z PASS | 341 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+2026-12-16T11:23:06.0380350Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-16T11:23:49.3113165Z PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+2026-12-16T11:23:49.3132349Z PASS chart focus across 1440 to 320 / Chromium 158.0.8127.88
+2026-12-16T11:23:49.3132977Z PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+2026-12-16T11:23:49.3133719Z PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout
+
+4. Same 5daf33a09822c83232d578645638143b8791147c source, both browser builds.
+https://github.com/MR7PRO/madar-revision-014/actions/runs/49784990358/job/153377605772
+2026-12-16T11:22:44.9076139Z Image: ubuntu-26.04
+2026-12-16T11:22:49.6644440Z ✓ PHP Installed PHP 8.4.28
+2026-12-16T11:22:50.1250202Z ✓ composer Added composer 2.11.4
+2026-12-16T11:22:56.0240283Z No security vulnerability advisories found.
+2026-12-16T11:22:59.4704237Z PASS syntax 80
+2026-12-16T11:22:59.5396276Z PASS | 194 sealed paths | no runtime, test, policy or schema drift
+2026-12-16T11:23:00.6229665Z PASS discovery 32 retained of 44
+2026-12-16T11:23:04.0803676Z OK (44 tests, 457 assertions)
+2026-12-16T11:23:06.3015217Z catalog=178 literals=174 failures=0
+2026-12-16T11:23:06.5757817Z PASS | 341 paths | 6 skills | 4 roles | 1 PDF | no dependency directories or runtime data
+2026-12-16T11:23:10.9991604Z Successfully installed greenlet-3.5.6 playwright-1.66.0
+2026-12-16T11:24:11.9206932Z PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+2026-12-16T11:24:11.9207822Z PASS chart focus across 1440 to 320 / Chromium 158.0.8127.88
+2026-12-16T11:24:11.9208476Z PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+2026-12-16T11:24:11.9209260Z PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout
+2026-12-16T11:24:13.3587637Z BROWSER 158.0.8127.88 /usr/bin/google-chrome
+2026-12-16T11:24:16.5679275Z MEASURE failures 0 of 32
+2026-12-16T11:24:32.2118303Z PASS EN login, dark persistence, queue + range, dialog keyboard and both searches, print, six views at 320/390/768/1024, return to AR light
+2026-12-16T11:24:32.2119155Z PASS chart focus across 1440 to 320 / Chromium 160.0.8195.19
+2026-12-16T11:24:32.2119869Z PASS focused chart edge 320 / local phone feedback / repeat click produced one renewal / exactly three charges
+2026-12-16T11:24:32.2120657Z PASS login / chart / create / partial / settle / separate review / renew / stale link / print / freeze / resume / mobile / logout
+2026-12-16T11:24:33.2180300Z BROWSER 160.0.8195.19 bundled
+2026-12-16T11:24:35.6069559Z MEASURE failures 0 of 32

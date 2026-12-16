@@ -1,6 +1,6 @@
 # madar_rasmguard | 014 independent recheck
 
-> **Release note · 014.** This historical review predates the [native Windows launch](windows-014.md) and the [GitHub Actions run](actions-014.txt). The owner confirmed startup. Both hosted PHPUnit suites passed and the browser assertion failed. See [current results](../../verification.md).
+> **Release note · 014.** This historical review predates the [native Windows launch](windows-014.md) and the [GitHub Actions run](actions-014.txt). The owner confirmed startup. The original browser failure was resolved in the [focus review](tooltip-014.md). See [current results](../../verification.md).
 
 **Retain the implementation, isolation changes and four recorded exceptions.** No unexplained schema, dependency, payment policy or test regression appeared in this copy. Linux x86_64, PHP 8.4.28, SQLite 3.46.1, PHPUnit 11.5.58, Python 3.12.16, Git 2.56.1, supplied Chromium. No source edits.
 

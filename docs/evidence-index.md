@@ -6,7 +6,7 @@ The hardening folder contains the initial extraction, review notes, prompts, raw
 
 ## 014 · Release follow-up
 
-The [Windows launch](evidence/hardening/windows-014.md) and [Actions log excerpts](evidence/hardening/actions-014.txt) supersede the earlier environment status. The original reviewer notes and evaluation answers below retain their historical scope. [Verification](verification.md) distinguishes the local browser replay from GitHub's hosted result.
+The [Windows launch](evidence/hardening/windows-014.md) records the owner’s runtime. Read the [first failure](evidence/hardening/actions-014.txt), [focus review](evidence/hardening/tooltip-014.md) and [hosted excerpts](evidence/hardening/tooltip-runs.txt) in order. [Verification](verification.md) summarizes the final result. Earlier reviewer notes retain their historical scope.
 
 ## 014 · Runtime and reviewer evidence
 
