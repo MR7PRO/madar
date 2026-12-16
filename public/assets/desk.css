@@ -601,3 +601,109 @@ dialog form {
 @media (max-width:760px) {
     .chart .dot:nth-last-of-type(-n+4)::after { left:auto; right:-4px; transform:none }
 }
+
+/* 015 · Paint the interface around the ledger. Keep amounts and hit targets fixed. */
+:root {
+    --motion-touch: 150ms;
+    --motion-panel: 220ms;
+    --motion-enter: 330ms;
+    --motion-plot: 520ms;
+    --motion-step: 45ms;
+    --motion-rise: 7px;
+    --motion-out: cubic-bezier(.2, .75, .25, 1);
+}
+#post-status:not(:empty) {
+    position: fixed;
+    inset-inline-end: 16px;
+    bottom: 16px;
+    z-index: 10;
+    pointer-events: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+}
+@keyframes desk-arrive {
+    from { opacity: .62; transform: translateY(var(--motion-rise)); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes desk-light {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+@keyframes desk-draw {
+    from { clip-path: inset(-8px 100% -8px -8px); }
+    to { clip-path: inset(-8px); }
+}
+@keyframes desk-frame {
+    from { box-shadow: none; border-color: var(--soft); }
+    to { box-shadow: var(--shadow); border-color: var(--line); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+    .heading h1, .loginform > h1, .loginform > p,
+    .loginform > .between .brand, .notice.ok[role="status"],
+    .follow > p, .empty, .stats .stathead, .follow > h2,
+    .revenue h2, .distribution > h2, .charts + .card h2 {
+        animation: desk-arrive var(--motion-enter) var(--motion-out) var(--cue, 0ms) backwards;
+    }
+    .stats > .pulse, .loginform > h1 { --cue: var(--motion-step); }
+    .stats > .follow, .loginform > p { --cue: calc(2 * var(--motion-step)); }
+    .charts > .revenue { --cue: calc(3 * var(--motion-step)); }
+    .charts > .distribution { --cue: calc(4 * var(--motion-step)); }
+    .stats > .card, .charts > .card {
+        animation: desk-frame var(--motion-enter) var(--motion-out) var(--cue) backwards;
+    }
+    .income::before, .cover img, .ring > svg {
+        animation: desk-light var(--motion-enter) var(--motion-out) var(--cue, 0ms) backwards;
+    }
+    .chart > svg {
+        animation: desk-draw var(--motion-plot) var(--motion-out);
+    }
+    #finder[open] {
+        animation: desk-arrive var(--motion-panel) var(--motion-out);
+    }
+    #finder[open]::backdrop, .open #shade {
+        animation: desk-light var(--motion-panel) var(--motion-out);
+    }
+    .btn, button.plain, .topsearch {
+        transition: transform var(--motion-touch) var(--motion-out),
+            background-color var(--motion-touch), color var(--motion-touch),
+            box-shadow var(--motion-touch), border-color var(--motion-touch);
+    }
+    :is(.btn, button.plain, .topsearch):not(:disabled):active {
+        transform: scale(.98);
+    }
+    .stats > .card, .charts > .card {
+        transition: box-shadow var(--motion-panel), border-color var(--motion-panel);
+    }
+    .theme-switch :is(body, header, aside, .login, dialog, .card, input, select, th, kbd) {
+        transition: background-color var(--motion-panel), color var(--motion-panel),
+            border-color var(--motion-panel), box-shadow var(--motion-panel);
+    }
+}
+@media screen and (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    #side {
+        transition: transform var(--motion-panel) var(--motion-out),
+            background-color var(--motion-panel), color var(--motion-panel);
+    }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(.btn, button.plain, .topsearch):not(:disabled):hover:not(:active) {
+        transform: translateY(-1px);
+    }
+    :is(.stats, .charts) > .card:hover {
+        box-shadow: 0 7px 18px #16356814;
+        border-color: var(--plot);
+    }
+}
+@media print, (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, dialog::backdrop {
+        animation: none !important;
+        transition: none !important;
+    }
+    .stat:hover { transform: none; }
+}
+@media print {
+    #post-status { display: none; }
+}

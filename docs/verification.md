@@ -1,6 +1,10 @@
 # Reproduction and verification
 
-## Current run · 014
+## 015 · Post-submission motion
+
+[Release and verification](motion-015.md) · [Acceptance criteria](../specs/015-motion/spec.md). The academic report and records below remain the frozen 014 history.
+
+## Academic run · 014
 
 [Local gate output](evidence/hardening/gates.txt) · [Discovered tests](evidence/hardening/test-inventory.txt) · [Control extract](evidence/hardening/baseline.txt) · [New failures](evidence/hardening/red.txt) · [Review regressions](evidence/hardening/recheck-red.txt)
 

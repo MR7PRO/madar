@@ -1,0 +1,9 @@
+{
+  "feature": "015",
+  "allowed": [
+    "public/assets/desk.css", "public/assets/app.js", "resources/views/layout.blade.php", "lang/en.json",
+    "scripts/browser_smoke.py", "specs/015-motion/spec.md", "specs/015-motion/plan.md",
+    "specs/015-motion/scope.json", "specs/014-hardening/seal.json",
+    "docs/verification.md", "docs/motion-015.md"
+  ]
+}

@@ -36,6 +36,7 @@ const root = document.documentElement;
 theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
 theme.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.classList.add("theme-switch");
     root.dataset.theme = next;
     theme.setAttribute("aria-pressed", String(next === "dark"));
     try {
@@ -63,20 +64,18 @@ one("[data-print]")?.addEventListener("click", () => window.print());
 one("[data-submit]")?.addEventListener("change", (e) =>
     e.target.form.requestSubmit(),
 );
-document
-    .querySelectorAll('form[method="post"]:not([data-language])')
-    .forEach((form) => {
-        form.addEventListener("submit", () =>
-            form
-                .querySelectorAll("button:not([type=button])")
-                .forEach((b) => (b.disabled = true)),
-        );
+const postStatus = one("#post-status");
+document.querySelectorAll('form[method="post"]:not([data-language])').forEach((form) => {
+    form.addEventListener("submit", (event) => {
+        if (event.defaultPrevented) return;
+        form.querySelectorAll("button:not([type=button])").forEach((b) => (b.disabled = true));
+        postStatus.textContent = postStatus.dataset.message;
     });
-window.addEventListener("pageshow", () =>
-    document
-        .querySelectorAll("button:disabled")
-        .forEach((b) => (b.disabled = false)),
-);
+});
+window.addEventListener("pageshow", () => {
+    document.querySelectorAll("button:disabled").forEach((b) => (b.disabled = false));
+    postStatus.textContent = "";
+});
 
 const phone = one('[aria-describedby="phone-help"]');
 if (phone) {

@@ -35,6 +35,15 @@ def exercise(page, url, output):
     page.click("button.primary")
     page.wait_for_selector(".stats")
     capture("dashboard")
+    # Check declarations after settling, without depending on a frame deadline.
+    normal_motion = page.evaluate("matchMedia('(prefers-reduced-motion: no-preference)').matches")
+    if normal_motion:
+        assert page.locator(".chart > svg").evaluate("e=>getComputedStyle(e).animationName") == "desk-draw"
+        assert page.locator(".dot").first.evaluate("e=>getComputedStyle(e).animationName") == "none"
+    page.emulate_media(reduced_motion="reduce")
+    assert page.evaluate("""() => [...document.querySelectorAll('.card, .chart svg, .heading h1')]
+        .every(el => getComputedStyle(el).animationName === 'none')""")
+    page.emulate_media(reduced_motion="no-preference" if normal_motion else "reduce")
     page.select_option("[name=range]", "7")
     page.wait_for_url("**/?range=7")
     assert page.locator(".dot").count() == 7
@@ -102,6 +111,7 @@ def exercise(page, url, output):
     capture("receipt")
     page.emulate_media(media="print")
     assert not page.is_visible(".actions")
+    assert page.evaluate("document.getAnimations().length === 0")
     page.emulate_media(media="screen")
     page.click(".actions a")
     page.goto(paid_url)
@@ -124,6 +134,10 @@ def exercise(page, url, output):
     page.once("dialog", lambda dialog: dialog.dismiss())
     page.click("[data-language] button")
     assert page.input_value("[name=name]") == "Do not discard"
+    page.click("#toggle")
+    assert page.locator("#toggle").get_attribute("aria-expanded") == "true"
+    page.keyboard.press("Escape")
+    assert page.evaluate("document.activeElement.id==='toggle' && document.querySelector('#side').inert")
     page.click("#toggle")
     page.click('form[action$="/logout"] button')
     page.wait_for_url("**/login")
@@ -163,6 +177,7 @@ def exercise(page, url, output):
     page.emulate_media(media="print")
     assert page.locator(".receipt").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgb(255, 255, 255)"
     assert not page.is_visible(".actions")
+    assert page.evaluate("document.getAnimations().length === 0")
     page.emulate_media(media="screen")
     for width in [320,390,768,1024]:
         page.set_viewport_size({"width":width,"height":844})

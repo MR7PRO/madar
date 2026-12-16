@@ -176,5 +176,6 @@
     "اكتب المبلغ بالأرقام مع منزلتين عشريتين كحد أقصى.": "Enter an amount with up to two decimal places.",
     "أدخل رقمًا من 10 خانات يبدأ بـ059 أو 056.": "Enter a ten-digit number starting with 059 or 056.",
     "يجب أن يحتوي الاسم على حروف.": "The name must include letters.",
-    "تغيّر تاريخ التجديد. راجع التواريخ الجديدة قبل التأكيد.": "Renewal dates changed. Review the new dates before confirming."
+    "تغيّر تاريخ التجديد. راجع التواريخ الجديدة قبل التأكيد.": "Renewal dates changed. Review the new dates before confirming.",
+    "جارٍ الإرسال…": "Submitting…"
 }

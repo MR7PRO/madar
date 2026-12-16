@@ -63,5 +63,6 @@
     @else
         @yield('login')
     @endauth
+    <div id="post-status" role="status" data-message="{{ __('جارٍ الإرسال…') }}"></div>
 </body>
 </html>
