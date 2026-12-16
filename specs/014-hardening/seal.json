@@ -56,7 +56,7 @@
     "bootstrap/cache/.gitignore": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
     "bootstrap/providers.php": "f720e185207a343d4c19fc99dbb317a4187efbcd7d38a303a695bbdd77ffb943",
     "composer.json": "a16ae5d7839e59d0e981e1fa654d54e27071993d71d43cdf173a4f7ccb29ee52",
-    "composer.lock": "ebd5bc2e8d3804dfbae1a891ff083acdbf8a92a1b511a3fa3ff4dba8e4a16ab6",
+    "composer.lock": "046202f3e86ae3f6901b4adb4235fb33bfc3cfe1c132e564b17c7908207b2da0",
     "config/app.php": "5e1ec9c121d1a6e511691fd7807f048d8baba4c421d65df58a87c99d21f869a1",
     "config/auth.php": "c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f",
     "config/cache.php": "b8bcf382283330b94c0a602ff06452de819041ea709e28eea5065d51d1d7d085",
