@@ -1,27 +1,74 @@
-name: Resolve MADAR security update
+name: Verify and publish MADAR 1.0.0
 on:
   push:
     branches: ['admin/publish-madar-1']
-permissions:
-  contents: read
+permissions: {}
+concurrency: madar-v1-publication
 jobs:
-  resolve:
+  publish:
+    if: github.repository == 'MR7PRO/madar' && github.actor == 'MR7PRO'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: b12a4abc9fe710c7bf59738dedf8b9afb2c8f4cb
-          persist-credentials: false
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          extensions: pdo_sqlite, sqlite3, mbstring, dom, zip, curl, xml, xmlwriter
-          tools: composer:v2
-          coverage: none
-      - run: |
+      - name: Check main and the existing green workflow, transfer the original bytes and review both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: MR7PRO/madar
+          TARGET: 64e81b168355e1810fc72f65e128c6829784f523
+          DIGEST: 7a972633c7d998406f047d994f1cd8aa35a01f2a56a6791d8477c58c02d3ceec
+        shell: bash
+        run: |
           set -euo pipefail
-          composer update guzzlehttp/guzzle:7.19.1 guzzlehttp/psr7:2.13.8 --no-install --no-plugins --no-scripts --no-interaction --no-progress
-          composer audit --locked
-          sha256sum composer.lock
-          git diff -- composer.lock | base64 -w0 | sed 's/^/PATCH64=/'
+          cd "$RUNNER_TEMP"
+          mkdir madar-verify
+          cd madar-verify
+          api() { timeout 45 gh api "repos/$GH_REPO$1" "${@:2}"; }
+          preflight() {
+            api '' | jq -e '.id==1498346463 and .visibility=="public" and .default_branch=="main"'
+            test "$(api /commits/main --jq .sha)" = "$TARGET"
+            test "$(api /tags --jq length)" = 0
+          }
+          preflight
+          test "$(api /releases --jq length)" = 0
+          api /actions/runs/50003674300 | jq -e --arg sha "$TARGET" '.head_sha==$sha and .conclusion=="success" and .event=="push" and .head_branch=="main"'
+          api /actions/runs/50003674300/jobs | jq -e '(.jobs|length)==2 and all(.jobs[]; .conclusion=="success")'
+          blob() {
+            api "/git/blobs/$1" --jq .content | base64 -d > "$1"
+            test "$(git hash-object "$1")" = "$1"
+          }
+          for part in f2a698888c28fcb253edd8dbd1b17a2b37fb8076 09d6dd36ca02e60be8f36fe5e825104c31e5c3a2 84faaaec65677fc12191dbf8da2415cbebad5ede 6991689e84cb00b21e06f187873901d38044931a 469ccb9196822eccd415bbb2e21b40c34e001e44; do
+            blob "$part"
+            cat "$part" >> 120221684.zip
+          done
+          echo "$DIGEST  120221684.zip" | sha256sum -c -
+          blob 4fcfa8677eed623d32ff78289f94c42ab28c6d40
+          sed "s/RUN_NUMBER_HERE/$GITHUB_RUN_ID/g" 4fcfa8677eed623d32ff78289f94c42ab28c6d40 > Release-Verification.md
+          grep -Fq "$TARGET" Release-Verification.md
+          grep -Fq "$DIGEST" Release-Verification.md
+          sha256sum 120221684.zip Release-Verification.md
+          timeout 90 gh release create v1.0.0 --repo "$GH_REPO" --draft --target "$TARGET" --title 'MADAR 1.0.0 · Bilingual coworking desk' \
+            --notes "Use 120221684.zip for the verified Laravel project, report and portfolio. SHA-256: $DIGEST. Verification log: https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID" 120221684.zip Release-Verification.md
+          id=$(api /releases | jq -r --arg sha "$TARGET" '.[] | select(.draft and .tag_name=="v1.0.0" and .target_commitish==$sha) | .id')
+          [[ "$id" =~ ^[0-9]+$ ]]
+          api "/releases/$id/assets" > assets.json
+          test "$(jq length assets.json)" = 2
+          for name in 120221684.zip Release-Verification.md; do
+            asset=$(jq -r --arg n "$name" '.[]|select(.name==$n and .state=="uploaded")|.id' assets.json)
+            [[ "$asset" =~ ^[0-9]+$ ]]
+            api "/releases/assets/$asset" -H 'Accept: application/octet-stream' > "draft-$name"
+            cmp "$name" "draft-$name"
+            if [[ "$name" == 120221684.zip ]]; then echo "$DIGEST  draft-$name" | sha256sum -c -; fi
+            sha256sum "draft-$name"
+          done
+          preflight
+          api "/releases/$id" -X PATCH -F draft=false | jq -e '.draft==false and .tag_name=="v1.0.0"'
+          test "$(api /commits/v1.0.0 --jq .sha)" = "$TARGET"
+          api /releases/tags/v1.0.0 | jq -e '.html_url=="https://github.com/MR7PRO/madar/releases/tag/v1.0.0" and (.assets|length)==2'
+          for name in 120221684.zip Release-Verification.md; do
+            curl --proto '=https' --proto-redir '=https' -fsSL --max-time 50 --retry 1 "https://github.com/$GH_REPO/releases/download/v1.0.0/$name" -o "public-$name"
+            cmp "$name" "public-$name"
+            sha256sum "public-$name"
+          done
