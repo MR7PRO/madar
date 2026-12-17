@@ -1,0 +1,27 @@
+name: Resolve MADAR security update
+on:
+  push:
+    branches: ['admin/publish-madar-1']
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b12a4abc9fe710c7bf59738dedf8b9afb2c8f4cb
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, sqlite3, mbstring, dom, zip, curl, xml, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - run: |
+          set -euo pipefail
+          composer update guzzlehttp/guzzle:7.19.1 guzzlehttp/psr7:2.13.8 --no-install --no-plugins --no-scripts --no-interaction --no-progress
+          composer audit --locked
+          sha256sum composer.lock
+          git diff -- composer.lock | base64 -w0 | sed 's/^/PATCH64=/'
