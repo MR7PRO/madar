@@ -9,6 +9,16 @@
 
 **[العربية](README.ar.md) · [Try it locally](#try-it-locally) · [Interaction preview](docs/portfolio/previews/tour.gif) · [Walkthrough video](docs/portfolio/previews/walkthrough.mp4) · [Case study](docs/portfolio/case-study.md) · [Academic report](report.pdf) · [Release evidence](docs/unified.md) · [Releases](https://github.com/MR7PRO/madar/releases)**
 
+## Local demo · حساب التجربة
+
+[github.com/MR7PRO/madar](https://github.com/MR7PRO/madar) · [Installation](docs/installation.md)
+
+| Username (email) · اسم المستخدم | Password · كلمة المرور |
+| --- | --- |
+| `admin@madar.test` | `Madar!684` |
+
+Use these public credentials only on a fresh local demo. Setup preserves an existing account’s password.
+
 A member owes **₪60** and brings **₪240**. Should the desk extend access? MADAR lets the operator clear the debt, hand over a receipt and stop there. The remaining **₪180** buys another period only after a separate confirmation.
 
 ![Arabic overview with collections, follow-up queue, subscription status and receipt history](docs/portfolio/screenshots/dashboard.png)
